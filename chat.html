@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+  <script src="no-zoom.js"></script>
+  <title>Tanya Coach Kiko | KikoFit</title>
+  <meta name="description" content="Konsultasikan menu surplus kalori bulking dan program latihan beban atau kalistenik hipertrofi Anda langsung dengan Coach Kiko.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            darkbg: '#020617',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Marked Markdown Parser CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    /* Styling Markdown elements in chat */
+    .chat-bubble-content p { margin-bottom: 0.5rem; }
+    .chat-bubble-content p:last-child { margin-bottom: 0; }
+    .chat-bubble-content ul, .chat-bubble-content ol { padding-left: 1.25rem; margin-bottom: 0.5rem; }
+    .chat-bubble-content ul { list-style-type: disc; }
+    .chat-bubble-content ol { list-style-type: decimal; }
+    .chat-bubble-content li { margin-bottom: 0.25rem; }
+    .chat-bubble-content strong { color: #ffffff; font-weight: 700; }
+    
+    /* Tables Styling inside Chat Bubble */
+    .chat-bubble-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .chat-bubble-content th, .chat-bubble-content td {
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0.5rem;
+      text-align: left;
+    }
+    .chat-bubble-content th {
+      background-color: rgba(255, 255, 255, 0.05);
+      font-weight: 700;
+      color: #fbbf24; /* Amber text for table header */
+    }
+    .chat-bubble-content tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+    
+    /* Smooth bounce for typing indicator */
+    .bounce-1 { animation: bounce-dots 1.2s infinite 0.1s; }
+    .bounce-2 { animation: bounce-dots 1.2s infinite 0.2s; }
+    .bounce-3 { animation: bounce-dots 1.2s infinite 0.3s; }
+    
+    @keyframes bounce-dots {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Background Ambient Glows -->
+  <div class="absolute top-[-10%] left-[-10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-amber-500/10 blur-[80px] sm:blur-[120px] pointer-events-none animate-pulse-slow"></div>
+  <div class="absolute top-[40%] right-[-10%] w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-emerald-500/10 blur-[100px] sm:blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 3s;"></div>
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-40 w-full glass-panel border-b border-white/5 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-all">
+            <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+          </div>
+          <span class="text-lg sm:text-xl font-bold bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 bg-clip-text text-transparent tracking-tight">KikoFit</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Utama
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-amber-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="kalkulator.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Kalkulator
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-emerald-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="chat.html" class="relative text-sm font-semibold text-emerald-400 tracking-wide transition-colors py-2">
+            Chat KikoFit
+            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-emerald-500 rounded-full shadow-lg shadow-emerald-500/50"></span>
+          </a>
+          <a href="latihan.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Panduan Latihan
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-amber-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="jurnal.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Jurnal Progress
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+        </nav>
+
+        <!-- Desktop Status -->
+        <div class="hidden md:flex items-center gap-3">
+          <div id="status-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            Memeriksa Kunci API...
+          </div>
+        </div>
+
+        <!-- Mobile Menu/Sidebar Buttons -->
+        <div class="flex items-center gap-2 md:hidden">
+          <button id="btn-toggle-profile" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors focus:outline-none" title="Tampilkan Profil">
+            <i data-lucide="user" class="w-5.5 h-5.5"></i>
+          </button>
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors focus:outline-none">
+            <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-lg">
+      <div class="px-4 pt-2 pb-6 space-y-3">
+        <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Utama</a>
+        <a href="kalkulator.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Kalkulator</a>
+        <a href="chat.html" class="block px-3 py-2 rounded-lg text-base font-semibold bg-emerald-500/10 text-emerald-400">Chat KikoFit</a>
+        <a href="latihan.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Panduan Latihan</a>
+        <a href="jurnal.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Jurnal Progress</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout Grid -->
+  <main class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 py-4 sm:py-6 flex-grow w-full grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-0 relative z-10">
+    
+    <!-- Sidebar Profile (Left - 4 cols) - Collapsible on Mobile -->
+    <section id="sidebar-profile-panel" class="hidden lg:flex lg:col-span-4 flex-col gap-6 transition-all duration-300">
+      
+      <!-- Profile Card -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-white/10 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="user" class="w-4 h-4 text-emerald-400"></i>
+              Profil Nutrisi Anda
+            </h3>
+            <!-- Close button for mobile -->
+            <button id="btn-close-profile" class="lg:hidden p-1 rounded hover:bg-white/5 text-slate-400 hover:text-white">
+              <i data-lucide="x" class="w-4.5 h-4.5"></i>
+            </button>
+          </div>
+          
+          <div id="sidebar-profile-empty" class="text-center py-6 border border-dashed border-white/10 rounded-2xl">
+            <p class="text-xs text-slate-400 mb-4 px-4">Profil Anda kosong. Silakan hitung target nutrisi Anda terlebih dahulu.</p>
+            <a href="kalkulator.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 text-amber-400 text-xs font-bold transition-all">
+              <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+              Buka Kalkulator
+            </a>
+          </div>
+
+          <div id="sidebar-profile-data" class="hidden space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 bg-slate-900/40 border border-white/5 rounded-xl">
+                <span class="text-[9px] text-slate-400 uppercase font-semibold block mb-0.5">Berat Saat Ini</span>
+                <span id="side-weight" class="text-xs sm:text-sm font-bold text-white">0 kg</span>
+              </div>
+              <div class="p-3 bg-slate-900/40 border border-white/5 rounded-xl">
+                <span class="text-[9px] text-slate-400 uppercase font-semibold block mb-0.5">Target Berat</span>
+                <span id="side-target" class="text-xs sm:text-sm font-bold text-white">0 kg</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-slate-900/40 border border-white/5 rounded-xl flex items-center justify-between">
+              <div>
+                <span class="text-[9px] text-slate-400 uppercase font-semibold block mb-0.5">Target Energi Harian</span>
+                <span id="side-calories" class="text-sm sm:text-base font-bold text-amber-400 text-glow-amber">0 kkal</span>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center">
+                <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+              </div>
+            </div>
+
+            <!-- Macros Bar -->
+            <div class="space-y-2.5 pt-1">
+              <div>
+                <div class="flex justify-between text-[10px] font-semibold">
+                  <span class="text-slate-400">Protein (2g/kg)</span>
+                  <span id="side-macro-p" class="text-emerald-400">0g</span>
+                </div>
+                <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                  <div id="side-bar-p" class="bg-emerald-500 h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-semibold">
+                  <span class="text-slate-400">Karbohidrat</span>
+                  <span id="side-macro-c" class="text-amber-400">0g</span>
+                </div>
+                <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                  <div id="side-bar-c" class="bg-amber-500 h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-semibold">
+                  <span class="text-slate-400">Lemak (25%)</span>
+                  <span id="side-macro-f" class="text-yellow-400">0g</span>
+                </div>
+                <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                  <div id="side-bar-f" class="bg-yellow-500 h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sidebar-profile-actions" class="hidden pt-4 mt-4 border-t border-white/5">
+          <a href="kalkulator.html" class="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-900/60 border border-white/5 text-slate-300 font-semibold text-xs hover:bg-white/5 hover:text-white transition-all text-center">
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+            Hitung Ulang Profil
+          </a>
+        </div>
+      </div>
+
+      <!-- Workout Focus Advice Card -->
+      <div class="glass-panel rounded-3xl p-5 border border-white/10 shadow-xl space-y-3.5">
+        <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="dumbbell" class="w-4 h-4 text-emerald-400"></i>
+          Pilar Latihan Weight Gain
+        </h3>
+        <ul class="space-y-2.5 text-xs text-slate-300">
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5"></span>
+            <span><strong>Fokus Hipertrofi:</strong> Lakukan weight training (latihan beban) atau kalistenik 3-4 kali seminggu.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5"></span>
+            <span><strong>Batasi Kardio:</strong> Kurangi lari jarak jauh/kardio berlebih agar kalori surplus tidak terbakar sia-sia.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5"></span>
+            <span><strong>Beban Progresif:</strong> Tingkatkan beban atau repetisi secara bertahap untuk memaksa serat otot membesar.</span>
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- Chat Interface (Right - 8 cols) -->
+    <section class="lg:col-span-8 flex flex-col glass-panel rounded-3xl border border-white/10 shadow-2xl overflow-hidden min-h-[460px] sm:min-h-[520px] h-[550px] sm:h-[620px]">
+      
+      <!-- Chat Header -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/5 bg-slate-900/20 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md">
+              <span class="text-xl sm:text-2xl">🐱</span>
+            </div>
+            <span id="chat-online-dot" class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-slate-950 bg-amber-500"></span>
+          </div>
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
+              Coach Kiko
+              <span class="text-[8px] sm:text-[9px] px-1.5 py-0.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold rounded">AI Coach</span>
+            </h2>
+            <p id="chat-status-subtext" class="text-[9px] sm:text-[10px] text-slate-400">Memeriksa API...</p>
+          </div>
+        </div>
+
+        <div>
+          <button id="btn-clear-chat" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" title="Kosongkan Obrolan">
+            <i data-lucide="trash-2" class="w-4.5 h-4.5 sm:w-5 sm:h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Window -->
+      <div id="chat-messages-container" class="flex-grow p-4 sm:p-6 overflow-y-auto space-y-4 flex flex-col text-xs sm:text-sm">
+        <!-- Messages get appended here -->
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="chat-typing-indicator" class="hidden px-4 sm:px-6 py-2 flex items-center gap-2 text-xs text-slate-400 select-none">
+        <div class="flex items-center gap-1.5 py-1.5 px-3 rounded-2xl bg-white/5 border border-white/5">
+          <span>Kiko sedang mengetik</span>
+          <div class="flex gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bounce-1"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bounce-2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bounce-3"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips (visible until first user message sent) -->
+      <div id="quick-prompts" class="px-4 sm:px-6 py-3 flex flex-wrap gap-2 border-t border-white/5 bg-slate-950/30">
+        <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wide w-full mb-0.5 flex items-center gap-1">
+          <i data-lucide="zap" class="w-3 h-3"></i> Tanya Cepat:
+        </span>
+        <button data-prompt="Buatkan program latihan kekuatan 3 hari seminggu untuk menaikkan berat badan" class="quick-chip px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[10px] sm:text-xs font-semibold hover:bg-emerald-500/10 hover:border-emerald-500/30 hover:text-emerald-400 transition-all active:scale-95">
+          💪 Workout 3x/minggu
+        </button>
+        <button data-prompt="Berikan contoh menu makan harian padat kalori untuk bulking bersih" class="quick-chip px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[10px] sm:text-xs font-semibold hover:bg-amber-500/10 hover:border-amber-500/30 hover:text-amber-400 transition-all active:scale-95">
+          🍽️ Menu Harian Bulking
+        </button>
+        <button data-prompt="Tips paling efektif untuk menambah nafsu makan secara alami" class="quick-chip px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[10px] sm:text-xs font-semibold hover:bg-sky-500/10 hover:border-sky-500/30 hover:text-sky-400 transition-all active:scale-95">
+          😋 Tips Nafsu Makan
+        </button>
+        <button data-prompt="Resep smoothie atau minuman tinggi kalori yang enak untuk weight gain" class="quick-chip px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[10px] sm:text-xs font-semibold hover:bg-amber-500/10 hover:border-amber-500/30 hover:text-amber-400 transition-all active:scale-95">
+          🥤 Resep Smoothie Kalori
+        </button>
+        <button data-prompt="Berapa banyak protein yang harus saya makan setelah latihan beban?" class="quick-chip px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[10px] sm:text-xs font-semibold hover:bg-emerald-500/10 hover:border-emerald-500/30 hover:text-emerald-400 transition-all active:scale-95">
+          🥩 Protein Post-Workout
+        </button>
+      </div>
+
+      <!-- Chat Input Area -->
+      <div class="p-3 sm:p-4 border-t border-white/5 bg-slate-950/40">
+        <form id="chat-input-form" class="flex items-center gap-2 sm:gap-3">
+          <input type="text" id="chat-input-field" placeholder="Tanyakan program latihan hypertrophy atau porsi makan..." class="flex-grow glass-input rounded-xl sm:rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 disabled:opacity-50" disabled required maxlength="500">
+          <button type="submit" id="chat-btn-send" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white flex items-center justify-center shadow-lg transition-all active:scale-95 disabled:opacity-50" disabled>
+            <i data-lucide="send" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+        </form>
+        <!-- Character Counter -->
+        <div class="flex justify-end mt-1">
+          <span id="char-counter" class="text-[9px] text-slate-600 font-semibold">0 / 500</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="border-t border-white/5 bg-slate-950/60 backdrop-blur-md relative z-10 py-10 mt-8 sm:mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+        
+        <!-- Info Column -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="index.html" class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg">
+              <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-lg font-bold text-white tracking-tight">KikoFit</span>
+          </a>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            Platform static multi-page berbasis sains untuk membimbing kenaikan berat badan sehat dan latihan beban hipertrofi. Didukung integrasi Groq API (Llama 3.3 70B) di browser.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div class="md:col-span-3 space-y-3.5">
+          <h5 class="text-sm font-bold text-white uppercase tracking-wider">Akses Cepat</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-amber-400 transition-colors">Utama / Beranda</a></li>
+            <li><a href="kalkulator.html" class="hover:text-amber-400 transition-colors">Kalkulator Weight Gain</a></li>
+            <li><a href="chat.html" class="hover:text-emerald-400 transition-colors">Workout AI Coach Kiko</a></li>
+            <li><a href="latihan.html" class="hover:text-amber-400 transition-colors">Panduan Latihan</a></li>
+            <li><a href="jurnal.html" class="hover:text-sky-400 transition-colors">Jurnal Progress</a></li>
+            <li><a href="about.html" class="hover:text-slate-200 transition-colors">Tentang KikoFit</a></li>
+          </ul>
+        </div>
+
+        <!-- Disclaimer Column -->
+        <div class="md:col-span-4 space-y-3.5">
+          <h5 class="text-sm font-bold text-white uppercase tracking-wider">Penafian Kesehatan</h5>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <strong>Penting:</strong> Seluruh rekomendasi diet, perhitungan kalori, dan workout plan di website KikoFit bersifat informatif dan edukatif saja. Program ini bukan pengganti nasihat medis dari dokter maupun ahli gizi klinis resmi.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Copyright Area -->
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 KikoFit Proyek. All rights reserved.</p>
+        <p>Didukung oleh Groq API (Client-side)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Script / Groq API Integration -->
+  <script type="module">
+    // =========================================================================
+    // CONFIGURATION: PASTE YOUR GROQ API KEY HERE
+    // Dapatkan API Key gratis di: https://console.groq.com/keys
+    // =========================================================================
+    const GROQ_API_KEY = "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";
+    const GROQ_MODEL = "llama-3.3-70b-versatile";
+    const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+    // =========================================================================
+
+    let isGroqReady = false;
+    let hasLoadedGreeting = false;
+
+    // Elements
+    const statusBadge = document.getElementById('status-badge');
+    const chatOnlineDot = document.getElementById('chat-online-dot');
+    const chatStatusSubtext = document.getElementById('chat-status-subtext');
+    
+    const sidebarProfilePanel = document.getElementById('sidebar-profile-panel');
+    const sidebarProfileEmpty = document.getElementById('sidebar-profile-empty');
+    const sidebarProfileData = document.getElementById('sidebar-profile-data');
+    const sidebarProfileActions = document.getElementById('sidebar-profile-actions');
+
+    const chatMessagesContainer = document.getElementById('chat-messages-container');
+    const chatInputForm = document.getElementById('chat-input-form');
+    const chatInputField = document.getElementById('chat-input-field');
+    const chatBtnSend = document.getElementById('chat-btn-send');
+    const chatTypingIndicator = document.getElementById('chat-typing-indicator');
+    const btnClearChat = document.getElementById('btn-clear-chat');
+
+    // System Prompt for Coach Kiko
+    const SYSTEM_INSTRUCTION = `Anda adalah Kiko, seorang coach weight gain, kebugaran, dan ahli nutrisi bersertifikat yang sangat ramah, ceria, suportif, dan memakai banyak emoji.
+    Tugas Anda adalah:
+    1. Memberikan saran nutrisi, pola makan surplus kalori harian yang bersih (clean bulking), contoh resep padat kalori, dan tips meningkatkan nafsu makan.
+    2. Merancang program olahraga/workout plan khusus menaikkan berat badan. Fokus program olahraga haruslah latihan beban (Gym Weight Training), angkat beban tubuh (Calisthenics), atau latihan Hipertrofi yang memicu pertumbuhan massa otot baru. Hindari menyarankan kardio berlebihan (seperti marathon) yang akan membuang kalori surplus.
+    3. Selalu gunakan Bahasa Indonesia yang santai, bersahabat, sopan, dan memotivasi.
+    4. Jika Anda merancang program workout atau jadwal menu makanan, WAJIB format sarannya dalam bentuk daftar poin (bullet points) atau tabel HTML ber-styling rapi (KikoFit mendukung format tabel Markdown standar yang akan dirender menjadi tabel responsive indah).
+    5. Jika data profil fisik pengguna (seperti BMR, TDEE, target kalori) tersedia dari kalkulator, gunakan data tersebut untuk memberikan saran nutrisi dan berat beban latihan yang sangat personal.`;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupCollapsibleSidebar();
+      loadProfileData();
+      initializeGroq();
+      loadChatHistoryFromStorage();
+      setupQuickPrompts();
+      setupCharCounter();
+      setupCopyMessageDelegate();
+      lucide.createIcons();
+    });
+
+    // Mobile Collapsible Sidebar
+    function setupCollapsibleSidebar() {
+      const btnToggle = document.getElementById('btn-toggle-profile');
+      const btnClose = document.getElementById('btn-close-profile');
+
+      if (btnToggle && sidebarProfilePanel) {
+        btnToggle.addEventListener('click', () => {
+          sidebarProfilePanel.classList.toggle('hidden');
+          sidebarProfilePanel.classList.toggle('flex');
+          sidebarProfilePanel.classList.toggle('fixed');
+          sidebarProfilePanel.classList.toggle('inset-0');
+          sidebarProfilePanel.classList.toggle('z-50');
+          sidebarProfilePanel.classList.toggle('p-6');
+          sidebarProfilePanel.classList.toggle('bg-slate-950/98');
+        });
+      }
+
+      if (btnClose && sidebarProfilePanel) {
+        btnClose.addEventListener('click', () => {
+          sidebarProfilePanel.classList.add('hidden');
+          sidebarProfilePanel.classList.remove('flex', 'fixed', 'inset-0', 'z-50', 'p-6', 'bg-slate-950/98');
+        });
+      }
+    }
+
+    // Initialize Groq API
+    function initializeGroq() {
+      const defaultKeyVal = "PASTE_API_KEY_KAMU_DI_SINI";
+      
+      if (!GROQ_API_KEY || GROQ_API_KEY === defaultKeyVal || GROQ_API_KEY.trim() === "") {
+        // API Key is not set
+        statusBadge.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold";
+        statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> API Key Belum Terpasang`;
+        
+        chatOnlineDot.className = "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-slate-950 bg-red-500";
+        chatStatusSubtext.textContent = "Offline (Butuh Konfigurasi)";
+
+        chatInputField.disabled = true;
+        chatBtnSend.disabled = true;
+        chatInputField.placeholder = "Harap pasang API Key Anda di file chat.html.";
+
+        appendSystemMessage("⚠️ KUNCI API BELUM TERPASANG: Silakan buka file 'chat.html' menggunakan text editor Anda, cari variabel GROQ_API_KEY di bagian atas script, lalu paste Kunci API Groq Anda di sana agar dapat berkonsultasi. Dapatkan API Key gratis di console.groq.com/keys.");
+      } else {
+        // API Key is set
+        statusBadge.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold";
+        statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Kiko Online`;
+        
+        chatOnlineDot.className = "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-slate-950 bg-emerald-500";
+        chatStatusSubtext.textContent = "Aktif & Siap Membimbing";
+
+        chatInputField.disabled = false;
+        chatBtnSend.disabled = false;
+        chatInputField.placeholder = "Tanyakan menu latihan hypertrophy atau surplus kalori...";
+
+        isGroqReady = true;
+        startNewChatSession();
+      }
+      lucide.createIcons();
+    }
+
+    // Load Profile from LocalStorage
+    function loadProfileData() {
+      const profileStr = localStorage.getItem('weight_gain_profile');
+      if (profileStr) {
+        try {
+          const profile = JSON.parse(profileStr);
+          sidebarProfileEmpty.classList.add('hidden');
+          sidebarProfileData.classList.remove('hidden');
+          sidebarProfileActions.classList.remove('hidden');
+
+          document.getElementById('side-weight').textContent = `${profile.weight} kg`;
+          document.getElementById('side-target').textContent = `${profile.targetWeight} kg`;
+          document.getElementById('side-calories').textContent = `${profile.targetCalories.toLocaleString('id-ID')} kkal`;
+
+          const pGram = profile.macros.protein;
+          const cGram = profile.macros.carbs;
+          const fGram = profile.macros.fat;
+
+          document.getElementById('side-macro-p').textContent = `${pGram}g`;
+          document.getElementById('side-macro-c').textContent = `${cGram}g`;
+          document.getElementById('side-macro-f').textContent = `${fGram}g`;
+
+          const totalKcal = (pGram * 4) + (cGram * 4) + (fGram * 9);
+          const pPercent = Math.round(((pGram * 4) / totalKcal) * 100);
+          const cPercent = Math.round(((cGram * 4) / totalKcal) * 100);
+          const fPercent = Math.round(((fGram * 9) / totalKcal) * 100);
+
+          document.getElementById('side-bar-p').style.width = `${pPercent}%`;
+          document.getElementById('side-bar-c').style.width = `${cPercent}%`;
+          document.getElementById('side-bar-f').style.width = `${fPercent}%`;
+
+        } catch (e) {
+          console.error("Gagal parse profil sidebar:", e);
+        }
+      } else {
+        sidebarProfileEmpty.classList.remove('hidden');
+        sidebarProfileData.classList.add('hidden');
+        sidebarProfileActions.classList.add('hidden');
+      }
+    }
+
+    // Start Chat — build OpenAI-style message history for Groq
+    let conversationHistory = [];
+
+    function startNewChatSession() {
+      if (!isGroqReady) return;
+
+      const historyStr = localStorage.getItem('kiko_chat_history');
+      let parsedHistory = [];
+
+      if (historyStr) {
+        try {
+          parsedHistory = JSON.parse(historyStr);
+        } catch (e) {
+          console.error("Gagal parse riwayat obrolan:", e);
+        }
+      }
+
+      // Format history for Groq's OpenAI-compatible API: array of {role, content}
+      conversationHistory = parsedHistory.map(msg => ({
+        role: msg.sender === 'user' ? 'user' : 'assistant',
+        content: msg.text
+      }));
+
+      if (parsedHistory.length === 0 && !hasLoadedGreeting) {
+        sendGreetingMessage();
+      }
+    }
+
+    // Kirim request ke Groq API (OpenAI-compatible chat completions endpoint)
+    // dengan streaming agar respons muncul secara real-time (memanfaatkan kecepatan inferensi Groq).
+    async function callGroqAPI(messages, onChunk) {
+      const response = await fetch(GROQ_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${GROQ_API_KEY}`
+        },
+        body: JSON.stringify({
+          model: GROQ_MODEL,
+          messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...messages],
+          temperature: 0.8,
+          max_completion_tokens: 2048,
+          stream: true
+        })
+      });
+
+      if (!response.ok) {
+        let errBody = {};
+        try { errBody = await response.json(); } catch (_) {}
+        const error = new Error(errBody?.error?.message || `HTTP ${response.status}`);
+        error.status = response.status;
+        error.code = errBody?.error?.code;
+        throw error;
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let fullText = "";
+      let buffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const lines = buffer.split("\n");
+        buffer = lines.pop(); // simpan baris yang belum lengkap untuk chunk berikutnya
+
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed.startsWith("data:")) continue;
+          const payload = trimmed.slice(5).trim();
+          if (payload === "[DONE]") continue;
+          try {
+            const json = JSON.parse(payload);
+            const delta = json.choices?.[0]?.delta?.content;
+            if (delta) {
+              fullText += delta;
+              if (onChunk) onChunk(fullText);
+            }
+          } catch (e) {
+            // Lewati baris yang tidak valid (parsial)
+          }
+        }
+      }
+
+      return fullText;
+    }
+
+    async function sendGreetingMessage() {
+      hasLoadedGreeting = true;
+      const profileStr = localStorage.getItem('weight_gain_profile');
+
+      if (profileStr) {
+        try {
+          const profile = JSON.parse(profileStr);
+          const diff = profile.targetWeight - profile.weight;
+          const weeks = Math.ceil(diff / profile.pace);
+          
+          const introText = `Halo! 🥑 Saya **Kiko**, coach weight gain dan workout personalmu! 
+
+Saya membaca profil Anda dari Kalkulator:
+* Berat saat ini: **${profile.weight} kg**
+* Target berat: **${profile.targetWeight} kg** (selisih **+${diff.toFixed(1)} kg**)
+* Target asupan kalori surplus: **${profile.targetCalories.toLocaleString('id-ID')} kkal/hari** (Protein **${profile.macros.protein}g**, Karbohidrat **${profile.macros.carbs}g**, Lemak **${profile.macros.fat}g**)
+
+Tunggu sebentar ya... Saya sedang merancang rekomendasi program latihan hipertrofi dan jadwal mingguan khusus untuk membantu Anda menaikkan berat badan secara optimal! 🏋️‍♂️💪`;
+          
+          appendMessage('kiko', introText);
+          addToHistory('kiko', introText);
+
+          if (chatTypingIndicator) chatTypingIndicator.classList.remove('hidden');
+          scrollToBottom();
+
+          const prompt = `Halo Kiko! Saya memiliki profil fisik: berat saat ini ${profile.weight} kg, tinggi ${profile.height} cm, usia ${profile.age} tahun, jenis kelamin ${profile.gender === 'male' ? 'Laki-laki' : 'Perempuan'}, target berat badan ${profile.targetWeight} kg, dan target surplus kalori ${profile.targetCalories} kkal/hari. 
+
+Tolong secara langsung buatkan rekomendasi program latihan kekuatan/hipertrofi mingguan lengkap khusus untuk saya (jadwal latihan, nama gerakan compound dan isolation, jumlah set, repetisi, dan tips penting). Format responsnya dengan rapi menggunakan bullet points atau tabel HTML agar mudah dibaca!`;
+
+          if (chatTypingIndicator) chatTypingIndicator.classList.add('hidden');
+          const streamBubble = appendStreamingKikoBubble();
+          let replyText = "";
+          try {
+            replyText = await callGroqAPI(
+              [...conversationHistory, { role: 'user', content: prompt }],
+              (partial) => streamBubble.update(partial)
+            );
+          } catch (apiErr) {
+            streamBubble.remove();
+            throw apiErr;
+          }
+
+          conversationHistory.push({ role: 'user', content: prompt });
+          conversationHistory.push({ role: 'assistant', content: replyText });
+          addToHistory('kiko', replyText);
+        } catch(e) {
+          console.error("Gagal mengirim rekomendasi otomatis:", e);
+          if (chatTypingIndicator) chatTypingIndicator.classList.add('hidden');
+          const fallbackText = `Halo! 🥑 Saya **Kiko**, coach weight gain dan workout personalmu! Terjadi kesalahan saat merancang program otomatis. Apa yang ingin Anda tanyakan seputar latihan hipertrofi hari ini? 💪`;
+          appendMessage('kiko', fallbackText);
+          addToHistory('kiko', fallbackText);
+        }
+      } else {
+        const greetingText = `Halo! 🥑 Saya **Kiko**, coach weight gain dan workout personalmu! 
+
+Saya melihat Anda belum memiliki data kalkulator di sidebar. Sebaiknya Anda mengisi profil Anda di halaman [Kalkulator](kalkulator.html) terlebih dahulu agar saya bisa menghitung target kalori dan merancang program latihan kekuatan hipertrofi secara otomatis.
+
+Namun, Anda bisa langsung berkonsultasi seputar nutrisi surplus, tips menambah nafsu makan, resep padat kalori, atau rancangan jadwal olahraga calisthenics/gym. Apa yang ingin Anda tanyakan sekarang? 💪`;
+        appendMessage('kiko', greetingText);
+        addToHistory('kiko', greetingText);
+      }
+    }
+
+    // Bubble Kiko yang kontennya bisa diupdate live selagi streaming dari Groq
+    function appendStreamingKikoBubble() {
+      const bubble = document.createElement('div');
+      bubble.className = "flex items-start gap-2 max-w-[90%] sm:max-w-[85%] mr-auto group";
+      bubble.innerHTML = `
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0 shadow mt-1 text-xs sm:text-sm">🐱</div>
+        <div class="flex flex-col gap-1 min-w-0">
+          <div class="stream-content px-3 sm:px-4 py-2.5 rounded-2xl rounded-bl-none bg-white/5 border border-white/5 text-slate-100 leading-relaxed chat-bubble-content overflow-x-auto"></div>
+          <div class="flex items-center gap-2">
+            <span class="text-[9px] text-slate-500 font-semibold uppercase pl-1">Coach Kiko</span>
+            <button class="copy-msg-btn opacity-0 group-hover:opacity-100 flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] text-slate-500 hover:text-emerald-400 hover:bg-white/5 transition-all" data-text="" title="Salin Pesan">
+              <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              Salin
+            </button>
+          </div>
+        </div>
+      `;
+      chatMessagesContainer.appendChild(bubble);
+      scrollToBottom();
+
+      const contentEl = bubble.querySelector('.stream-content');
+      const copyBtn = bubble.querySelector('.copy-msg-btn');
+
+      return {
+        update(text) {
+          contentEl.innerHTML = marked.parse(text);
+          copyBtn.setAttribute('data-text', text.replace(/"/g, '&quot;'));
+          scrollToBottom();
+        },
+        remove() {
+          bubble.remove();
+        }
+      };
+    }
+
+    // UI Render Bubbles
+    function appendMessage(sender, text) {
+      const bubble = document.createElement('div');
+      
+      if (sender === 'user') {
+        bubble.className = "flex justify-end items-end gap-2 max-w-[90%] sm:max-w-[85%] self-end ml-auto";
+        bubble.innerHTML = `
+          <div class="flex flex-col gap-1 text-right">
+            <div class="px-3 sm:px-4 py-2.5 rounded-2xl rounded-br-none bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-500/20 text-slate-100 leading-relaxed text-left chat-bubble-content">
+              ${marked.parse(text)}
+            </div>
+            <span class="text-[9px] text-slate-500 font-semibold uppercase pr-1">Anda</span>
+          </div>
+        `;
+      } else if (sender === 'kiko') {
+        bubble.className = "flex items-start gap-2 max-w-[90%] sm:max-w-[85%] mr-auto group";
+        bubble.innerHTML = `
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0 shadow mt-1 text-xs sm:text-sm">🐱</div>
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="px-3 sm:px-4 py-2.5 rounded-2xl rounded-bl-none bg-white/5 border border-white/5 text-slate-100 leading-relaxed chat-bubble-content overflow-x-auto">
+              ${marked.parse(text)}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[9px] text-slate-500 font-semibold uppercase pl-1">Coach Kiko</span>
+              <button class="copy-msg-btn opacity-0 group-hover:opacity-100 flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] text-slate-500 hover:text-emerald-400 hover:bg-white/5 transition-all" data-text="${text.replace(/"/g, '&quot;')}" title="Salin Pesan">
+                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Salin
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      chatMessagesContainer.appendChild(bubble);
+      scrollToBottom();
+    }
+
+    function appendSystemMessage(text) {
+      const systemAlert = document.createElement('div');
+      systemAlert.className = "w-full text-center py-2.5 px-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold my-2 leading-relaxed";
+      systemAlert.textContent = text;
+      chatMessagesContainer.appendChild(systemAlert);
+      scrollToBottom();
+    }
+
+    // ── NEW: System message dengan tombol "Coba Lagi" untuk retry pesan yang gagal ──
+    function appendSystemMessageWithRetry(text, originalUserText) {
+      const systemAlert = document.createElement('div');
+      systemAlert.className = "w-full flex flex-col items-center gap-2 text-center py-2.5 px-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold my-2 leading-relaxed";
+      systemAlert.innerHTML = `
+        <span>${text}</span>
+        <button class="retry-msg-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[11px] font-bold transition-all">
+          <i data-lucide="refresh-cw" class="w-3 h-3"></i> Coba Lagi
+        </button>
+      `;
+      chatMessagesContainer.appendChild(systemAlert);
+      lucide.createIcons();
+      scrollToBottom();
+
+      systemAlert.querySelector('.retry-msg-btn').addEventListener('click', () => {
+        systemAlert.remove();
+        sendUserMessage(originalUserText);
+      });
+    }
+
+    function scrollToBottom() {
+      chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+    }
+
+    // Chat Logs Storage
+    let activeChatLogs = [];
+
+    function addToHistory(sender, text) {
+      activeChatLogs.push({ sender, text });
+      localStorage.setItem('kiko_chat_history', JSON.stringify(activeChatLogs));
+    }
+
+    function loadChatHistoryFromStorage() {
+      const historyStr = localStorage.getItem('kiko_chat_history');
+      if (historyStr) {
+        try {
+          activeChatLogs = JSON.parse(historyStr);
+          chatMessagesContainer.innerHTML = '';
+          activeChatLogs.forEach(log => {
+            appendMessage(log.sender, log.text);
+          });
+          hasLoadedGreeting = activeChatLogs.length > 0;
+        } catch (e) {
+          console.error("Gagal membaca logs chat:", e);
+        }
+      }
+    }
+
+    btnClearChat.addEventListener('click', () => {
+      if (confirm('Apakah Anda yakin ingin menghapus seluruh riwayat obrolan dengan Coach Kiko?')) {
+        localStorage.removeItem('kiko_chat_history');
+        activeChatLogs = [];
+        chatMessagesContainer.innerHTML = '';
+        hasLoadedGreeting = false;
+        startNewChatSession();
+      }
+    });
+
+    // Chat input submit
+    async function sendUserMessage(userText) {
+      if (!isGroqReady) {
+        appendSystemMessage("AI tidak dapat terhubung. Harap periksa setup API Key di file chat.html.");
+        return;
+      }
+
+      appendMessage('user', userText);
+      addToHistory('user', userText);
+
+      chatTypingIndicator.classList.remove('hidden');
+      scrollToBottom();
+
+      try {
+        const newHistory = [...conversationHistory, { role: 'user', content: userText }];
+
+        chatTypingIndicator.classList.add('hidden');
+        const streamBubble = appendStreamingKikoBubble();
+
+        const replyText = await callGroqAPI(newHistory, (partial) => streamBubble.update(partial));
+
+        conversationHistory.push({ role: 'user', content: userText });
+        conversationHistory.push({ role: 'assistant', content: replyText });
+        addToHistory('kiko', replyText);
+
+      } catch (err) {
+        // Log full error detail to browser console for debugging
+        console.error("[KikoFit] Gagal mengambil respon Groq:", err);
+        chatTypingIndicator.classList.add('hidden');
+
+        let errorMsg = "Maaf, terjadi masalah saat menghubungi Coach Kiko. Cek Console browser (F12) untuk detail error.";
+        const msg = (err.message || "").toLowerCase();
+        if (err.status === 401 || msg.includes('invalid api key') || msg.includes('invalid_api_key')) {
+          errorMsg = "API Key Groq tidak valid. Harap ganti dengan API Key yang benar di variabel GROQ_API_KEY di file chat.html.";
+        } else if (err.status === 403) {
+          errorMsg = "Akses ditolak oleh Groq. Pastikan API Key Anda memiliki izin yang sesuai.";
+        } else if (err.status === 429 || msg.includes('rate limit') || msg.includes('quota')) {
+          errorMsg = "Kuota / rate limit API Groq Anda telah tercapai. Silakan coba lagi sesaat lagi atau cek usage di console.groq.com.";
+        } else if (err.status === 503 || msg.includes('overloaded') || msg.includes('unavailable')) {
+          errorMsg = "Server Groq sedang sibuk. Silakan coba lagi sebentar.";
+        }
+
+        appendSystemMessageWithRetry(errorMsg, userText);
+      }
+    }
+
+    chatInputForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const userText = chatInputField.value.trim();
+      if (!userText) return;
+
+      chatInputField.value = '';
+      await sendUserMessage(userText);
+    });
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    });
+
+    // ── Call all feature setup functions (inside DOMContentLoaded already) ──
+
+    // ── NEW: Quick Prompt Chips ──
+    function setupQuickPrompts() {
+      const quickPromptsEl = document.getElementById('quick-prompts');
+      // Hide if chat already has messages
+      if (activeChatLogs.length > 0) {
+        quickPromptsEl.classList.add('hidden');
+        return;
+      }
+      document.querySelectorAll('.quick-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const prompt = chip.getAttribute('data-prompt');
+          chatInputField.value = prompt;
+          chatInputField.dispatchEvent(new Event('input'));
+          chatInputField.focus();
+          // Auto-submit
+          chatInputForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+          quickPromptsEl.classList.add('hidden');
+        });
+      });
+    }
+
+    // ── NEW: Character Counter ──
+    function setupCharCounter() {
+      const counter = document.getElementById('char-counter');
+      chatInputField.addEventListener('input', () => {
+        const len = chatInputField.value.length;
+        counter.textContent = `${len} / 500`;
+        counter.className = len > 450
+          ? 'text-[9px] font-semibold text-amber-400'
+          : 'text-[9px] font-semibold text-slate-600';
+      });
+    }
+
+    // ── NEW: Copy Message Button (event delegation) ──
+    function setupCopyMessageDelegate() {
+      chatMessagesContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.copy-msg-btn');
+        if (!btn) return;
+        const rawText = btn.getAttribute('data-text');
+        const tempEl = document.createElement('textarea');
+        tempEl.innerHTML = rawText;
+        const textToCopy = tempEl.value;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          const originalHTML = btn.innerHTML;
+          btn.innerHTML = '<svg class="w-2.5 h-2.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span class="text-emerald-400">Disalin!</span>';
+          btn.classList.add('opacity-100');
+          setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.classList.remove('opacity-100');
+          }, 2000);
+        }).catch(() => {});
+      });
+    }
+
+  </script>
+  <script src="page-transition.js"></script>
+</body>
+</html>

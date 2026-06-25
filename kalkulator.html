@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+  <script src="no-zoom.js"></script>
+  <title>Kalkulator Kalori & Makro | KikoFit</title>
+  <meta name="description" content="Kalkulator surplus kalori Mifflin-St Jeor terarah dari KikoFit untuk menaikkan berat badan dan mendistribusikan protein, lemak, dan karbohidrat secara seimbang.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            darkbg: '#020617',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen relative overflow-x-hidden">
+
+  <!-- Background Ambient Glows -->
+  <div class="absolute top-[-10%] left-[-10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-amber-500/10 blur-[80px] sm:blur-[120px] pointer-events-none animate-pulse-slow"></div>
+  <div class="absolute top-[40%] right-[-10%] w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-emerald-500/10 blur-[100px] sm:blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 3s;"></div>
+  <div class="absolute bottom-[-10%] left-[10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-amber-600/5 blur-[80px] sm:blur-[120px] pointer-events-none"></div>
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-50 w-full glass-panel border-b border-white/5 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-all">
+            <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+          </div>
+          <span class="text-lg sm:text-xl font-bold bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 bg-clip-text text-transparent tracking-tight">KikoFit</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Utama
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-amber-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="kalkulator.html" class="relative text-sm font-semibold text-emerald-400 tracking-wide transition-colors py-2">
+            Kalkulator
+            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-emerald-500 rounded-full shadow-lg shadow-emerald-500/50"></span>
+          </a>
+          <a href="chat.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group flex items-center gap-1.5">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Chat KikoFit
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-emerald-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="latihan.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Panduan Latihan
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-amber-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="jurnal.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Jurnal Progress
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+        </nav>
+
+        <!-- CTA Header -->
+        <div class="hidden md:block">
+          <a href="chat.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold text-sm hover:from-emerald-400 hover:to-teal-500 transition-all duration-300 btn-glow-emerald">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+            Tanya KikoFit
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors focus:outline-none">
+            <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-lg">
+      <div class="px-4 pt-2 pb-6 space-y-3">
+        <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Utama</a>
+        <a href="kalkulator.html" class="block px-3 py-2 rounded-lg text-base font-semibold bg-emerald-500/10 text-emerald-400">Kalkulator</a>
+        <a href="chat.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2">
+          Chat KikoFit
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        </a>
+        <a href="latihan.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Panduan Latihan</a>
+        <a href="jurnal.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Jurnal Progress</a>
+        <a href="chat.html" class="block w-full text-center px-4 py-3 mt-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold shadow-lg shadow-emerald-500/20">
+          Mulai Rancang Workout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 relative z-10">
+    <!-- Title Section -->
+    <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-12 space-y-3">
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Kalkulator Surplus <span class="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Nutrisi & Makro</span>
+      </h1>
+      <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
+        Masukkan statistik fisik Anda di formulir bawah untuk menghitung BMR, TDEE, surplus kalori harian, serta kebutuhan gram protein, karbohidrat, dan lemak Anda.
+      </p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+      
+      <!-- Calculator Form (Left Panel - 6 cols) -->
+      <section class="lg:col-span-6 glass-panel rounded-3xl p-5 sm:p-8 border border-white/10 shadow-2xl">
+        <h2 class="text-base sm:text-lg font-bold text-white mb-6 flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-5 h-5 text-amber-400"></i>
+          Input Statistika Fisik Anda
+        </h2>
+        
+        <form id="calc-form" class="space-y-5">
+          
+          <!-- Gender selection -->
+          <div>
+            <label class="block text-xs sm:text-sm font-semibold text-slate-300 mb-2">Jenis Kelamin</label>
+            <div class="grid grid-cols-2 gap-4">
+              <button type="button" id="btn-gender-male" data-gender="male" class="gender-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/10 bg-slate-900/40 font-bold text-xs sm:text-sm text-slate-300 transition-all hover:bg-white/5 active:scale-95">
+                <i data-lucide="user" class="w-4 h-4 text-sky-400"></i>
+                Laki-Laki
+              </button>
+              <button type="button" id="btn-gender-female" data-gender="female" class="gender-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/10 bg-slate-900/40 font-bold text-xs sm:text-sm text-slate-300 transition-all hover:bg-white/5 active:scale-95">
+                <i data-lucide="user" class="w-4 h-4 text-pink-400"></i>
+                Perempuan
+              </button>
+            </div>
+            <input type="hidden" name="gender" id="input-gender" value="">
+          </div>
+
+          <!-- Age, Height, Weight row -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <div>
+              <label for="input-age" class="block text-[10px] sm:text-xs font-semibold text-slate-300 mb-1.5">Usia (Tahun)</label>
+              <input type="number" id="input-age" class="w-full glass-input rounded-xl px-2 py-2 sm:py-2.5 text-center text-xs sm:text-sm font-bold text-white" placeholder="20" min="10" max="100" required>
+            </div>
+            <div>
+              <label for="input-height" class="block text-[10px] sm:text-xs font-semibold text-slate-300 mb-1.5">Tinggi (cm)</label>
+              <input type="number" id="input-height" class="w-full glass-input rounded-xl px-2 py-2 sm:py-2.5 text-center text-xs sm:text-sm font-bold text-white" placeholder="170" min="100" max="250" required>
+            </div>
+            <div>
+              <label for="input-weight" class="block text-[10px] sm:text-xs font-semibold text-slate-300 mb-1.5">Berat (kg)</label>
+              <input type="number" id="input-weight" class="w-full glass-input rounded-xl px-2 py-2 sm:py-2.5 text-center text-xs sm:text-sm font-bold text-white" placeholder="50" min="30" max="200" required>
+            </div>
+          </div>
+
+          <!-- Target weight -->
+          <div>
+            <label for="input-target-weight" class="block text-xs sm:text-sm font-semibold text-slate-300 mb-1.5">Target Berat Badan (kg)</label>
+            <div class="relative">
+              <input type="number" id="input-target-weight" class="w-full glass-input rounded-xl pl-4 pr-12 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white" placeholder="60" min="35" max="250" required>
+              <div class="absolute inset-y-0 right-4 flex items-center text-xs font-bold text-slate-400 pointer-events-none">kg</div>
+            </div>
+          </div>
+
+          <!-- Activity Level -->
+          <div>
+            <label for="input-activity" class="block text-xs sm:text-sm font-semibold text-slate-300 mb-1.5">Aktivitas Harian</label>
+            <select id="input-activity" class="w-full glass-input rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white appearance-none cursor-pointer" required>
+              <option value="" disabled selected class="bg-slate-950 text-slate-400">Pilih tingkat aktivitas...</option>
+              <option value="1.2" class="bg-slate-950 text-slate-200">Sangat Jarang Aktif (Sedentary / Kerja Kantoran)</option>
+              <option value="1.375" class="bg-slate-950 text-slate-200">Aktivitas Ringan (Olahraga ringan 1-3 hari/minggu)</option>
+              <option value="1.55" class="bg-slate-950 text-slate-200">Aktivitas Sedang (Olahraga teratur 3-5 hari/minggu)</option>
+              <option value="1.725" class="bg-slate-950 text-slate-200">Sangat Aktif (Latihan berat/atletik 6-7 hari/minggu)</option>
+            </select>
+          </div>
+
+          <!-- Weight gain speed (Pace) -->
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label for="input-pace" class="block text-xs sm:text-sm font-semibold text-slate-300">Pace Kenaikan</label>
+              <span id="pace-display" class="text-xs sm:text-sm font-bold text-amber-400">+0.50 kg / minggu</span>
+            </div>
+            <input type="range" id="input-pace" min="0.25" max="0.75" step="0.25" value="0.5" class="w-full h-1.5 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500">
+            <div class="flex justify-between text-[9px] sm:text-[10px] text-slate-500 mt-1 font-bold">
+              <span>Santai (+0.25 kg)</span>
+              <span>Sedang (+0.50 kg)</span>
+              <span>Agresif (+0.75 kg)</span>
+            </div>
+          </div>
+
+          <!-- Calculate & Reset Buttons -->
+          <div class="grid grid-cols-4 gap-3">
+            <button type="submit" id="btn-submit" class="col-span-3 inline-flex items-center justify-center gap-2 py-3 sm:py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm sm:text-base transition-all duration-300 btn-glow-amber">
+              <i data-lucide="play" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              Hitung Kalori
+            </button>
+            <button type="button" id="btn-reset" class="col-span-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-2xl glass-panel border border-white/10 text-slate-300 hover:text-red-400 hover:border-red-500/30 font-bold text-xs sm:text-sm transition-all" title="Reset Form">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Reset</span>
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Results Display (Right Panel - 6 cols) -->
+      <section class="lg:col-span-6 space-y-6 w-full">
+        
+        <!-- Placeholder Card (Visible before calculation) -->
+        <div id="results-placeholder" class="glass-panel rounded-3xl p-8 sm:p-10 border border-white/10 shadow-2xl flex flex-col items-center justify-center text-center min-h-[420px] sm:min-h-[480px]">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-slate-900/60 border border-white/5 flex items-center justify-center mb-5 sm:mb-6 animate-pulse">
+            <i data-lucide="calculator" class="w-8 h-8 sm:w-10 sm:h-10 text-slate-500"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Hasil Perhitungan Nutrisi</h3>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
+            Isi formulir statistik fisik Anda di sebelah kiri dan tekan tombol <strong>Hitung</strong> untuk memproses surplus kalori &amp; makro harian Anda.
+          </p>
+        </div>
+
+        <!-- Real Results Card (Hidden by default) -->
+        <div id="results-card" class="hidden glass-panel rounded-3xl p-5 sm:p-8 border border-emerald-500/10 shadow-2xl space-y-5 sm:space-y-6 opacity-0 transition-opacity duration-500 min-h-[420px] sm:min-h-[480px]">
+          
+          <div class="flex items-center justify-between border-b border-white/5 pb-4">
+            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="bar-chart-2" class="w-5 h-5 text-emerald-400"></i>
+              Hasil Analisis Kalori & Makro
+            </h3>
+            <span class="text-[9px] sm:text-xs font-semibold px-2.5 py-0.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full">
+              Profil Disimpan
+            </span>
+          </div>
+
+          <!-- Target Calories Display -->
+          <div class="text-center py-4 bg-white/3 rounded-2xl border border-white/5">
+            <p class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-widest mb-1">Target Kalori Harian (Weight Gain)</p>
+            <div class="flex items-center justify-center gap-1.5 sm:gap-2">
+              <span id="res-target-calories" class="text-3xl sm:text-5xl font-black text-amber-400 text-glow-amber">0</span>
+              <span class="text-sm sm:text-lg font-bold text-slate-300">kkal / hari</span>
+            </div>
+            <p id="res-surplus-note" class="text-[10px] sm:text-xs text-slate-400 mt-2 font-semibold">TDEE Anda + surplus</p>
+          </div>
+
+          <!-- BMR, TDEE, BMI row -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="p-3 bg-slate-900/40 rounded-xl border border-white/5">
+              <span class="text-[8px] sm:text-[9px] font-semibold text-slate-400 block uppercase mb-0.5">BMR</span>
+              <span id="res-bmr" class="text-xs sm:text-sm font-extrabold text-white">0</span> <span class="text-[9px] text-slate-400">kkal</span>
+            </div>
+            <div class="p-3 bg-slate-900/40 rounded-xl border border-white/5">
+              <span class="text-[8px] sm:text-[9px] font-semibold text-slate-400 block uppercase mb-0.5">TDEE</span>
+              <span id="res-tdee" class="text-xs sm:text-sm font-extrabold text-white">0</span> <span class="text-[9px] text-slate-400">kkal</span>
+            </div>
+            <div class="p-3 bg-slate-900/40 rounded-xl border border-white/5">
+              <span class="text-[8px] sm:text-[9px] font-semibold text-slate-400 block uppercase mb-0.5">BMI Saat Ini</span>
+              <span id="res-bmi-val" class="text-xs sm:text-sm font-extrabold text-white">0</span>
+              <span id="res-bmi-badge" class="block text-[8px] font-bold mt-0.5 text-amber-400">-</span>
+            </div>
+          </div>
+
+          <!-- Extra Stats: Water & Meals -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center shrink-0">
+                <i data-lucide="droplets" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <div>
+                <span class="text-[9px] text-slate-400 font-semibold uppercase block">Kebutuhan Air</span>
+                <span id="res-water" class="text-xs sm:text-sm font-extrabold text-emerald-400">0L</span>
+                <span class="text-[9px] text-slate-400"> / hari</span>
+              </div>
+            </div>
+            <div class="p-3 bg-amber-500/5 border border-amber-500/10 rounded-xl flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center shrink-0">
+                <i data-lucide="utensils" class="w-4 h-4 text-amber-400"></i>
+              </div>
+              <div>
+                <span class="text-[9px] text-slate-400 font-semibold uppercase block">Frekuensi Makan</span>
+                <span id="res-meals" class="text-xs sm:text-sm font-extrabold text-amber-400">0x</span>
+                <span class="text-[9px] text-slate-400"> / hari</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Macros Segment -->
+          <div class="space-y-4">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-200">Kebutuhan Gram Makro Harian</h4>
+            
+            <!-- Protein -->
+            <div>
+              <div class="flex justify-between text-[10px] sm:text-xs font-semibold mb-1">
+                <span class="text-slate-300">Protein (Pembangun Serat Otot)</span>
+                <span class="text-emerald-400 font-bold" id="res-p-ratio">0g / 0 kkal</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-white/5">
+                <div id="bar-protein" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-750" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Carbs -->
+            <div>
+              <div class="flex justify-between text-[10px] sm:text-xs font-semibold mb-1">
+                <span class="text-slate-300">Karbohidrat (Bahan Bakar Latihan)</span>
+                <span class="text-amber-400 font-bold" id="res-c-ratio">0g / 0 kkal</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-white/5">
+                <div id="bar-carbs" class="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full transition-all duration-750" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Fat -->
+            <div>
+              <div class="flex justify-between text-[10px] sm:text-xs font-semibold mb-1">
+                <span class="text-slate-300">Lemak Baik (Pendukung Testosteron)</span>
+                <span class="text-yellow-400 font-bold" id="res-f-ratio">0g / 0 kkal</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-white/5">
+                <div id="bar-fats" class="bg-gradient-to-r from-yellow-500 to-amber-500 h-full rounded-full transition-all duration-750" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estimation Alert Box -->
+          <div class="p-3 sm:p-4 bg-amber-500/5 border border-amber-500/10 rounded-2xl flex items-start gap-2.5 sm:gap-3">
+            <i data-lucide="info" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 shrink-0 mt-0.5"></i>
+            <div class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+              <span class="font-bold text-white block mb-0.5">Estimasi Pencapaian Target</span>
+              Untuk menaikkan berat badan Anda sebanyak <strong id="res-est-diff" class="text-amber-400">0</strong> kg dengan kecepatan surplus <strong id="res-est-pace" class="text-amber-400">0</strong> kg/minggu, dibutuhkan waktu kurang lebih sekitar <strong id="res-est-weeks" class="text-amber-400">0</strong> minggu latihan kekuatan dan asupan kalori bersih secara konsisten.
+            </div>
+          </div>
+
+          <!-- Copy & CTA Buttons -->
+          <div class="grid grid-cols-4 gap-3 pt-2">
+            <button id="btn-copy-results" class="col-span-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-2xl glass-panel border border-white/10 text-slate-300 hover:text-amber-400 hover:border-amber-500/30 font-bold text-xs transition-all" title="Salin Hasil">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span class="hidden sm:inline text-xs">Salin</span>
+            </button>
+            <a href="chat.html" class="col-span-3 inline-flex items-center justify-center gap-2 py-3 sm:py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm sm:text-base transition-all duration-300 btn-glow-emerald">
+              <i data-lucide="message-square" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              Tanya Coach Kiko
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="border-t border-white/5 bg-slate-950/60 backdrop-blur-md relative z-10 py-10 sm:py-12 mt-12 sm:mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+        
+        <!-- Info Column -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="index.html" class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg">
+              <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-lg font-bold text-white tracking-tight">KikoFit</span>
+          </a>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            Platform static multi-page berbasis sains untuk membimbing kenaikan berat badan sehat dan latihan beban hipertrofi. Didukung integrasi Groq API (Llama 3.3 70B) di browser.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div class="md:col-span-3 space-y-3.5">
+          <h5 class="text-sm font-bold text-white uppercase tracking-wider">Akses Cepat</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-amber-400 transition-colors">Utama / Beranda</a></li>
+            <li><a href="kalkulator.html" class="hover:text-amber-400 transition-colors">Kalkulator Weight Gain</a></li>
+            <li><a href="chat.html" class="hover:text-emerald-400 transition-colors">Workout AI Coach Kiko</a></li>
+            <li><a href="latihan.html" class="hover:text-amber-400 transition-colors">Panduan Latihan</a></li>
+            <li><a href="jurnal.html" class="hover:text-sky-400 transition-colors">Jurnal Progress</a></li>
+            <li><a href="about.html" class="hover:text-slate-200 transition-colors">Tentang KikoFit</a></li>
+          </ul>
+        </div>
+
+        <!-- Disclaimer Column -->
+        <div class="md:col-span-4 space-y-3.5">
+          <h5 class="text-sm font-bold text-white uppercase tracking-wider">Penafian Kesehatan</h5>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <strong>Penting:</strong> Seluruh rekomendasi diet, perhitungan kalori, dan workout plan di website KikoFit bersifat informatif dan edukatif saja. Program ini bukan pengganti nasihat medis dari dokter maupun ahli gizi klinis resmi.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Copyright Area -->
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 KikoFit Proyek. All rights reserved.</p>
+        <p>Didukung oleh Groq API (Client-side)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toast Notification System
+      function showToast(message, type = 'info', duration = 3500) {
+        let container = document.getElementById('toast-container');
+        if (!container) {
+          container = document.createElement('div');
+          container.id = 'toast-container';
+          container.className = 'toast-container';
+          document.body.appendChild(container);
+        }
+        const icons = {
+          success: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+          error: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+          warning: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+          info: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+        };
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.style.position = 'relative';
+        toast.innerHTML = `
+          ${icons[type] || icons.info}
+          <span>${message}</span>
+          <button class="toast-close" onclick="this.parentElement.classList.add('toast-exiting'); setTimeout(() => this.parentElement.remove(), 350)">&times;</button>
+          <div class="toast-progress" style="animation-duration: ${duration}ms"></div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentElement) {
+            toast.classList.add('toast-exiting');
+            setTimeout(() => toast.remove(), 350);
+          }
+        }, duration);
+      }
+
+      // Menu Mobile toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          menuIcon.setAttribute('data-lucide', 'x');
+        } else {
+          mobileMenu.classList.add('hidden');
+          menuIcon.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+      });
+
+      // Gender buttons interactive state
+      const genderButtons = document.querySelectorAll('.gender-btn');
+      const inputGender = document.getElementById('input-gender');
+
+      genderButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          genderButtons.forEach(b => {
+            b.classList.remove('bg-amber-500/10', 'border-amber-500/40', 'text-amber-400');
+            b.classList.add('bg-slate-900/40', 'border-white/10', 'text-slate-300');
+          });
+          btn.classList.remove('bg-slate-900/40', 'border-white/10', 'text-slate-300');
+          btn.classList.add('bg-amber-500/10', 'border-amber-500/40', 'text-amber-400');
+          inputGender.value = btn.getAttribute('data-gender');
+        });
+      });
+
+      // Pace Slider display update
+      const paceSlider = document.getElementById('input-pace');
+      const paceDisplay = document.getElementById('pace-display');
+      
+      paceSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value).toFixed(2);
+        paceDisplay.textContent = `+${val} kg / minggu`;
+      });
+
+      // Pre-fill profile from localStorage if exists
+      const savedProfile = localStorage.getItem('weight_gain_profile');
+      if (savedProfile) {
+        try {
+          const profile = JSON.parse(savedProfile);
+          if (profile.gender) {
+            const btn = document.querySelector(`.gender-btn[data-gender="${profile.gender}"]`);
+            if (btn) btn.click();
+          }
+          if (profile.age) document.getElementById('input-age').value = profile.age;
+          if (profile.height) document.getElementById('input-height').value = profile.height;
+          if (profile.weight) document.getElementById('input-weight').value = profile.weight;
+          if (profile.targetWeight) document.getElementById('input-target-weight').value = profile.targetWeight;
+          if (profile.activity) document.getElementById('input-activity').value = profile.activity;
+          if (profile.pace) {
+            paceSlider.value = profile.pace;
+            paceDisplay.textContent = `+${parseFloat(profile.pace).toFixed(2)} kg / minggu`;
+          }
+          
+          calculateAndDisplay(profile);
+        } catch(e) {
+          console.error("Gagal membaca profil tersimpan:", e);
+        }
+      }
+
+      // Handle Form Submit
+      const form = document.getElementById('calc-form');
+      const resultsPlaceholder = document.getElementById('results-placeholder');
+      const resultsCard = document.getElementById('results-card');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (!inputGender.value) {
+          showToast('Silakan pilih jenis kelamin Anda terlebih dahulu!', 'warning');
+          return;
+        }
+
+        const age = parseInt(document.getElementById('input-age').value);
+        const height = parseFloat(document.getElementById('input-height').value);
+        const weight = parseFloat(document.getElementById('input-weight').value);
+        const targetWeight = parseFloat(document.getElementById('input-target-weight').value);
+        const activity = parseFloat(document.getElementById('input-activity').value);
+        const pace = parseFloat(paceSlider.value);
+
+        if (targetWeight <= weight) {
+          showToast('Target berat badan harus lebih besar dari berat badan saat ini!', 'warning');
+          return;
+        }
+
+        // BMR (Mifflin-St Jeor)
+        let bmr = 0;
+        if (inputGender.value === 'male') {
+          bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+        } else {
+          bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+        }
+        bmr = Math.round(bmr);
+
+        // TDEE
+        const tdee = Math.round(bmr * activity);
+
+        // Surplus Calories (Based on pace: 0.25kg -> +300, 0.50kg -> +500, 0.75kg -> +750)
+        const surplus = (pace === 0.25) ? 300 : (pace === 0.5) ? 500 : 750;
+        const targetCalories = tdee + surplus;
+
+        // Macros calculation
+        const proteinGram = Math.round(2 * weight); // 2g per kg (4 kcal/g)
+        const proteinCal = proteinGram * 4;
+
+        const fatCal = Math.round(0.25 * targetCalories); // 25% fat (9 kcal/g)
+        const fatGram = Math.round(fatCal / 9);
+
+        const carbCal = targetCalories - proteinCal - fatCal; // Remainder (4 kcal/g)
+        const carbGram = Math.round(carbCal / 4);
+
+        const profile = {
+          gender: inputGender.value,
+          age: age,
+          height: height,
+          weight: weight,
+          targetWeight: targetWeight,
+          activity: document.getElementById('input-activity').value,
+          pace: pace,
+          bmr: bmr,
+          tdee: tdee,
+          targetCalories: targetCalories,
+          macros: {
+            protein: proteinGram,
+            fat: fatGram,
+            carbs: carbGram
+          }
+        };
+
+        // Save to LocalStorage
+        localStorage.setItem('weight_gain_profile', JSON.stringify(profile));
+
+        // Loading simulation
+        const submitBtn = document.getElementById('btn-submit');
+        const origBtnContent = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="animate-spin mr-1 inline-block" data-lucide="loader"></i> Menghitung...`;
+        lucide.createIcons();
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origBtnContent;
+          lucide.createIcons();
+
+          calculateAndDisplay(profile);
+        }, 500);
+      });
+
+      function calculateAndDisplay(profile) {
+        resultsPlaceholder.classList.add('hidden');
+        resultsCard.classList.remove('hidden');
+        
+        setTimeout(() => {
+          resultsCard.classList.remove('opacity-0');
+        }, 50);
+
+        document.getElementById('res-target-calories').textContent = profile.targetCalories.toLocaleString('id-ID');
+        document.getElementById('res-bmr').textContent = profile.bmr.toLocaleString('id-ID');
+        document.getElementById('res-tdee').textContent = profile.tdee.toLocaleString('id-ID');
+
+        const surplus = (profile.pace === 0.25 || profile.pace === '0.25') ? 300 : (profile.pace === 0.5 || profile.pace === '0.5') ? 500 : 750;
+        document.getElementById('res-surplus-note').textContent = `TDEE Anda (${profile.tdee.toLocaleString('id-ID')} kkal) + ${surplus} kkal surplus kalori`;
+
+        const pGram = profile.macros.protein;
+        const pKcal = pGram * 4;
+        const fGram = profile.macros.fat;
+        const fKcal = fGram * 9;
+        const cGram = profile.macros.carbs;
+        const cKcal = cGram * 4;
+
+        document.getElementById('res-p-ratio').textContent = `${pGram}g / ${pKcal} kkal`;
+        document.getElementById('res-c-ratio').textContent = `${cGram}g / ${cKcal} kkal`;
+        document.getElementById('res-f-ratio').textContent = `${fGram}g / ${fKcal} kkal`;
+
+        const totalKcal = pKcal + cKcal + fKcal;
+        const pPercent = Math.round((pKcal / totalKcal) * 100);
+        const cPercent = Math.round((cKcal / totalKcal) * 100);
+        const fPercent = Math.round((fKcal / totalKcal) * 100);
+
+        setTimeout(() => {
+          document.getElementById('bar-protein').style.width = `${pPercent}%`;
+          document.getElementById('bar-carbs').style.width = `${cPercent}%`;
+          document.getElementById('bar-fats').style.width = `${fPercent}%`;
+        }, 100);
+
+        const diff = profile.targetWeight - profile.weight;
+        const weeks = diff > 0 ? Math.ceil(diff / profile.pace) : 0;
+
+        document.getElementById('res-est-diff').textContent = diff > 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1);
+        document.getElementById('res-est-pace').textContent = parseFloat(profile.pace).toFixed(2);
+        document.getElementById('res-est-weeks').textContent = weeks > 0 ? weeks : '-';
+
+        // ── NEW: BMI Calculation ──
+        const bmi = profile.weight / ((profile.height / 100) ** 2);
+        const bmiRounded = bmi.toFixed(1);
+        const bmiValEl = document.getElementById('res-bmi-val');
+        const bmiBadgeEl = document.getElementById('res-bmi-badge');
+        bmiValEl.textContent = bmiRounded;
+        if (bmi < 18.5) {
+          bmiBadgeEl.textContent = 'Kurus';
+          bmiBadgeEl.className = 'block text-[8px] font-bold mt-0.5 text-sky-400';
+        } else if (bmi < 25) {
+          bmiBadgeEl.textContent = 'Normal';
+          bmiBadgeEl.className = 'block text-[8px] font-bold mt-0.5 text-emerald-400';
+        } else if (bmi < 30) {
+          bmiBadgeEl.textContent = 'Kelebihan';
+          bmiBadgeEl.className = 'block text-[8px] font-bold mt-0.5 text-amber-400';
+        } else {
+          bmiBadgeEl.textContent = 'Obesitas';
+          bmiBadgeEl.className = 'block text-[8px] font-bold mt-0.5 text-red-400';
+        }
+
+        // ── NEW: Water Intake (35ml per kg body weight) ──
+        const waterLiters = ((profile.weight * 35) / 1000).toFixed(1);
+        document.getElementById('res-water').textContent = `${waterLiters}L`;
+
+        // ── NEW: Meal Frequency (based on target calories) ──
+        let mealsPerDay = 3;
+        if (profile.targetCalories > 3500) mealsPerDay = 6;
+        else if (profile.targetCalories > 2800) mealsPerDay = 5;
+        else if (profile.targetCalories > 2200) mealsPerDay = 4;
+        document.getElementById('res-meals').textContent = `${mealsPerDay}x`;
+      }
+
+      // ── NEW: Reset Form ──
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        if (!confirm('Reset semua isian formulir?')) return;
+        document.getElementById('calc-form').reset();
+        inputGender.value = '';
+        genderButtons.forEach(b => {
+          b.classList.remove('bg-amber-500/10', 'border-amber-500/40', 'text-amber-400');
+          b.classList.add('bg-slate-900/40', 'border-white/10', 'text-slate-300');
+        });
+        paceSlider.value = 0.5;
+        paceDisplay.textContent = '+0.50 kg / minggu';
+        resultsCard.classList.add('hidden', 'opacity-0');
+        resultsPlaceholder.classList.remove('hidden');
+        lucide.createIcons();
+      });
+
+      // ── NEW: Copy Results to Clipboard ──
+      document.getElementById('btn-copy-results').addEventListener('click', () => {
+        const savedProfile = localStorage.getItem('weight_gain_profile');
+        if (!savedProfile) { showToast('Tidak ada hasil yang bisa disalin.', 'warning'); return; }
+        const p = JSON.parse(savedProfile);
+        const bmi = (p.weight / ((p.height / 100) ** 2)).toFixed(1);
+        const water = ((p.weight * 35) / 1000).toFixed(1);
+        const text = [
+          `=== Hasil KikoFit Kalkulator ===`,
+          `Berat Saat Ini : ${p.weight} kg`,
+          `Target Berat   : ${p.targetWeight} kg`,
+          `BMR            : ${p.bmr} kkal`,
+          `TDEE           : ${p.tdee} kkal`,
+          `Target Kalori  : ${p.targetCalories} kkal/hari`,
+          `BMI            : ${bmi}`,
+          `--- Makronutrisi ---`,
+          `Protein        : ${p.macros.protein}g (${p.macros.protein * 4} kkal)`,
+          `Karbohidrat    : ${p.macros.carbs}g (${p.macros.carbs * 4} kkal)`,
+          `Lemak          : ${p.macros.fat}g (${p.macros.fat * 9} kkal)`,
+          `--- Saran Lain ---`,
+          `Kebutuhan Air  : ${water}L/hari`,
+        ].join('\n');
+        navigator.clipboard.writeText(text).then(() => {
+          const btn = document.getElementById('btn-copy-results');
+          btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-emerald-400"></i><span class="hidden sm:inline text-xs text-emerald-400">Disalin!</span>';
+          lucide.createIcons();
+          showToast('Hasil perhitungan disalin ke clipboard! 📋', 'success');
+          setTimeout(() => {
+            btn.innerHTML = '<i data-lucide="copy" class="w-4 h-4"></i><span class="hidden sm:inline text-xs">Salin</span>';
+            lucide.createIcons();
+          }, 2000);
+        }).catch(() => showToast('Gagal menyalin. Browser tidak mendukung Clipboard API.', 'error'));
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+  <script src="page-transition.js"></script>
+</body>
+</html>

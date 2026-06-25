@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+  <script src="no-zoom.js"></script>
+  <title>Panduan Latihan Hipertrofi | KikoFit</title>
+  <meta name="description" content="Panduan lengkap program latihan beban dan kalistenik hipertrofi untuk menaikkan berat badan dan membangun massa otot.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            darkbg: '#020617',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Background Ambient Glows -->
+  <div class="absolute top-[-10%] left-[-10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-emerald-500/10 blur-[80px] sm:blur-[120px] pointer-events-none animate-pulse-slow"></div>
+  <div class="absolute top-[40%] right-[-10%] w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-amber-500/10 blur-[100px] sm:blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 3s;"></div>
+  <div class="absolute bottom-[-10%] left-[20%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-emerald-600/5 blur-[80px] sm:blur-[120px] pointer-events-none"></div>
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-50 w-full glass-panel border-b border-white/5 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-all">
+            <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+          </div>
+          <span class="text-lg sm:text-xl font-bold bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 bg-clip-text text-transparent tracking-tight">KikoFit</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Utama
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-amber-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="kalkulator.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Kalkulator
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-emerald-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="chat.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group flex items-center gap-1.5">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Chat KikoFit
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-emerald-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="latihan.html" class="relative text-sm font-semibold text-amber-400 tracking-wide transition-colors py-2">
+            Panduan Latihan
+            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-amber-500 rounded-full shadow-lg shadow-amber-500/50"></span>
+          </a>
+          <a href="jurnal.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Jurnal Progress
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+        </nav>
+
+        <!-- CTA Header -->
+        <div class="hidden md:block">
+          <a href="kalkulator.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold text-sm hover:from-amber-400 hover:to-orange-500 transition-all duration-300 btn-glow-amber">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            Kalkulator Kalori
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors focus:outline-none">
+            <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-lg">
+      <div class="px-4 pt-2 pb-6 space-y-3">
+        <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Utama</a>
+        <a href="kalkulator.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Kalkulator</a>
+        <a href="chat.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2">
+          Chat KikoFit
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        </a>
+        <a href="latihan.html" class="block px-3 py-2 rounded-lg text-base font-semibold bg-amber-500/10 text-amber-400">Panduan Latihan</a>
+        <a href="jurnal.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Jurnal Progress</a>
+        <a href="kalkulator.html" class="block w-full text-center px-4 py-3 mt-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold shadow-lg shadow-amber-500/20">
+          Mulai Kalkulasi Kalori
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-20 flex-grow w-full relative z-10">
+    
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-16 space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide animate-fade-in-up">
+        <i data-lucide="dumbbell" class="w-4 h-4 text-amber-500"></i>
+        Program Latihan Hipertrofi Otot
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+        Panduan Latihan <span class="bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 bg-clip-text text-transparent">Hipertrofi Massa Otot</span>
+      </h1>
+      <p class="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed">
+        Kunci kenaikan berat badan yang sehat adalah kombinasi surplus kalori bersih dengan latihan beban terstruktur. Tanpa latihan kekuatan, kalori surplus akan cenderung ditimbun menjadi lemak. Latihan hipertrofi merangsang sintesis protein untuk pembentukan jaringan otot baru.
+      </p>
+    </section>
+
+    <!-- Weekly Program (PPL split tab-like system) -->
+    <section class="mb-20">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Jadwal Latihan Mingguan (PPL)</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Pembagian latihan Push/Pull/Legs (PPL) adalah salah satu metode terpopuler untuk hipertrofi.</p>
+      </div>
+
+      <!-- Tab Selectors -->
+      <div class="flex justify-center mb-8 bg-slate-900/50 p-1.5 rounded-2xl border border-white/5 max-w-md mx-auto">
+        <button id="tab-push" class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-amber-400 bg-amber-500/10 border border-amber-500/20">
+          Push Day
+        </button>
+        <button id="tab-pull" class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white">
+          Pull Day
+        </button>
+        <button id="tab-legs" class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white">
+          Legs Day
+        </button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div id="tab-content-wrap" class="max-w-4xl mx-auto space-y-6">
+        
+        <!-- Push Day Contents -->
+        <div id="content-push" class="space-y-4">
+          <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-amber-500/10 mb-4 flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-black text-amber-400 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                Hari 1: Push (Dada, Bahu, Trisep)
+              </h3>
+              <p class="text-xs text-slate-400 mt-1">Fokus pada gerakan mendorong untuk otot dada besar, deltoid lateral, dan trisep.</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-full">Intensitas Sedang-Tinggi</span>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Exercise 1 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">🏋️‍♂️</span>
+                <h4 class="font-extrabold text-white text-base">Bench Press</h4>
+                <p class="text-xs text-slate-400 mt-1">Menargetkan dada bagian tengah, bahu depan, dan trisep.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Compound</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">4 Set x 8-12 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 2 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">💪</span>
+                <h4 class="font-extrabold text-white text-base">Overhead Press</h4>
+                <p class="text-xs text-slate-400 mt-1">Fokus utama kekuatan bahu secara keseluruhan dan core stabilitas.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Compound</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">4 Set x 8-12 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 3 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">📈</span>
+                <h4 class="font-extrabold text-white text-base">Incline Dumbbell Press</h4>
+                <p class="text-xs text-slate-400 mt-1">Mengisolasi dada bagian atas agar dada tampak tegap dan penuh.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Isolation</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">3 Set x 10-12 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 4 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">✨</span>
+                <h4 class="font-extrabold text-white text-base">Lateral Raise</h4>
+                <p class="text-xs text-slate-400 mt-1">Membentuk bahu samping (deltoid lateral) untuk ilusi tubuh V-Taper melebar.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Isolation</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">4 Set x 12-15 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 5 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between col-span-1 sm:col-span-2">
+              <div class="flex items-start gap-4">
+                <span class="text-2xl shrink-0">⛓️</span>
+                <div>
+                  <h4 class="font-extrabold text-white text-base">Tricep Pushdown</h4>
+                  <p class="text-xs text-slate-400 mt-1">Isolasi optimal untuk membentuk kepala bagian lateral trisep menggunakan kabel.</p>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Isolation</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">3 Set x 12 Reps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pull Day Contents (Hidden by default) -->
+        <div id="content-pull" class="space-y-4 hidden">
+          <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-emerald-500/10 mb-4 flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-black text-emerald-400 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-emerald-400"></i>
+                Hari 2: Pull (Punggung, Bisep)
+              </h3>
+              <p class="text-xs text-slate-400 mt-1">Fokus pada gerakan menarik untuk punggung lebar, trapezius, dan otot lengan depan/bisep.</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full">Intensitas Tinggi</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Exercise 1 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">👑</span>
+                <h4 class="font-extrabold text-white text-base">Deadlift</h4>
+                <p class="text-xs text-slate-400 mt-1">Raja latihan compound. Melatih seluruh rantai posterior tubuh.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Compound</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">3 Set x 5-8 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 2 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">🚣</span>
+                <h4 class="font-extrabold text-white text-base">Barbell Row</h4>
+                <p class="text-xs text-slate-400 mt-1">Menebalkan bagian tengah punggung, latissimus dorsi, dan rhomboid.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Compound</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">4 Set x 8-12 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 3 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">🌲</span>
+                <h4 class="font-extrabold text-white text-base">Lat Pulldown</h4>
+                <p class="text-xs text-slate-400 mt-1">Latihan wajib untuk melebarkan sayap punggung agar tampak lebar dan atletis.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Isolation</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">4 Set x 10-12 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 4 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">🎯</span>
+                <h4 class="font-extrabold text-white text-base">Face Pull</h4>
+                <p class="text-xs text-slate-400 mt-1">Menguatkan bahu belakang (rear delts) untuk postur tegak dan tegap.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Isolation</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">3 Set x 15 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 5 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between col-span-1 sm:col-span-2">
+              <div class="flex items-start gap-4">
+                <span class="text-2xl shrink-0">🥩</span>
+                <div>
+                  <h4 class="font-extrabold text-white text-base">Barbell Curl</h4>
+                  <p class="text-xs text-slate-400 mt-1">Membangun volume puncak bisep (bicep peak) menggunakan straight barbell.</p>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Isolation</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">3 Set x 10-12 Reps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legs Day Contents (Hidden by default) -->
+        <div id="content-legs" class="space-y-4 hidden">
+          <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-sky-500/10 mb-4 flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-black text-sky-400 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-sky-400"></i>
+                Hari 3: Legs & Core (Paha, Betis, Perut)
+              </h3>
+              <p class="text-xs text-slate-400 mt-1">Melatih fondasi tubuh bagian bawah untuk memicu lonjakan testosteron alami.</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 bg-sky-500/10 border border-sky-500/20 text-sky-400 rounded-full">Intensitas Ekstrim</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Exercise 1 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">👑</span>
+                <h4 class="font-extrabold text-white text-base">Squat (Barbell)</h4>
+                <p class="text-xs text-slate-400 mt-1">Raja latihan tubuh bagian bawah untuk otot paha depan, paha belakang, dan gluteus.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Compound</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">4 Set x 8-10 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 2 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">🧱</span>
+                <h4 class="font-extrabold text-white text-base">Leg Press</h4>
+                <p class="text-xs text-slate-400 mt-1">Alternatif teraman memompa beban tinggi pada kuadrisep tanpa membebani tulang punggung bawah.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Compound</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">3 Set x 10-12 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 3 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">🩺</span>
+                <h4 class="font-extrabold text-white text-base">Romanian Deadlift (RDL)</h4>
+                <p class="text-xs text-slate-400 mt-1">Menargetkan paha belakang (hamstring) dan bokong secara mendalam.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Compound</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">4 Set x 10 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 4 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between">
+              <div>
+                <span class="text-2xl mb-3 block">🔬</span>
+                <h4 class="font-extrabold text-white text-base">Leg Curl</h4>
+                <p class="text-xs text-slate-400 mt-1">Isolasi intens untuk memperkuat dan membesarkan serat paha belakang.</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Isolation</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">3 Set x 12 Reps</span>
+              </div>
+            </div>
+            <!-- Exercise 5 -->
+            <div class="glass-panel p-5 rounded-2xl hover:border-white/10 transition-all flex flex-col justify-between col-span-1 sm:col-span-2">
+              <div class="flex items-start gap-4">
+                <span class="text-2xl shrink-0">🦵</span>
+                <div>
+                  <h4 class="font-extrabold text-white text-base">Calf Raise</h4>
+                  <p class="text-xs text-slate-400 mt-1">Melatih otot betis (gastrocnemius & soleus) agar tampak kokoh.</p>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Isolation</span>
+                <span class="text-xs font-bold px-2 py-0.5 bg-white/5 border border-white/10 text-white rounded">4 Set x 15 Reps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Progressive Overload Principle Section -->
+    <section class="mb-20 glass-panel rounded-[2rem] p-6 sm:p-10 border border-white/5 relative overflow-hidden">
+      <div class="absolute -bottom-16 -right-16 w-32 h-32 bg-amber-500/15 rounded-full blur-3xl"></div>
+      <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-500/10 flex items-center justify-center shrink-0">
+          <i data-lucide="trending-up" class="w-8 h-8 text-amber-400"></i>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-xl sm:text-2xl font-bold text-white">Prinsip Utama: Progressive Overload</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Otot Anda tidak akan berkembang jika Anda mengangkat beban yang sama dengan repetisi yang sama terus-menerus. Tubuh beradaptasi dengan stressor. Untuk itu, setiap 1-2 minggu, usahakan menambah sedikit berat beban (misal +1.25 kg di setiap sisi) ATAU menambah 1 repetisi lebih banyak dari sesi sebelumnya. Prinsip beban bertahap ini adalah kunci mutlak untuk hipertrofi otot alami.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips Form yang Benar (Tips-Cards Grid) -->
+    <section class="mb-20">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Tips Eksekusi Gerakan</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Pastikan keselamatan dan efektivitas latihan dengan form yang sempurna.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1 -->
+        <div class="glass-panel p-5 rounded-2xl border border-white/5 space-y-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+            <i data-lucide="timer" class="w-4.5 h-4.5 text-emerald-400"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-sm">Kontrol Gerakan</h4>
+          <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">Gunakan tempo 2-1-2. Turunkan beban secara perlahan (eksentrik 2 detik), tahan 1 detik, dorong kuat (konsentrik 2 detik). Jangan mengandalkan momentum.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="glass-panel p-5 rounded-2xl border border-white/5 space-y-3">
+          <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center">
+            <i data-lucide="maximize" class="w-4.5 h-4.5 text-amber-400"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-sm">Full Range of Motion</h4>
+          <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">Lakukan gerakan secara penuh dari peregangan otot maksimal hingga kontraksi maksimal. Lebih baik beban sedikit ringan tapi rentang gerak penuh.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="glass-panel p-5 rounded-2xl border border-white/5 space-y-3">
+          <div class="w-9 h-9 rounded-lg bg-sky-500/10 flex items-center justify-center">
+            <i data-lucide="flame" class="w-4.5 h-4.5 text-sky-400"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-sm">Pemanasan & Mobilitas</h4>
+          <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">Selalu lakukan pemanasan dinamis 5-10 menit sebelum mulai latihan inti untuk melumasi persendian dan mencegah cedera ligamen otot.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="glass-panel p-5 rounded-2xl border border-white/5 space-y-3">
+          <div class="w-9 h-9 rounded-lg bg-pink-500/10 flex items-center justify-center">
+            <i data-lucide="battery" class="w-4.5 h-4.5 text-pink-400"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-sm">Istirahat Cukup</h4>
+          <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">Istirahat 2-3 menit untuk gerakan compound berat (Bench/Squat) agar sistem saraf pulih, dan 1-1.5 menit untuk gerakan isolasi ringan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alternative Calisthenics Section -->
+    <section class="mb-20 glass-panel rounded-[2rem] p-6 sm:p-10 border border-white/5 relative overflow-hidden">
+      <div class="absolute -top-16 -left-16 w-32 h-32 bg-emerald-500/15 rounded-full blur-3xl"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Alternatif Tanpa Gym: Kalistenik</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Tidak punya akses ke gym atau barbell? Anda masih bisa menaikkan berat badan dan membentuk otot menggunakan berat tubuh sendiri. Kuncinya tetap pada progressive overload (misalnya beralih ke variasi yang lebih sulit atau memperbanyak repetisi).
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+            <div class="flex items-center gap-2 text-slate-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Push-Up Variations (Declined, Archer)
+            </div>
+            <div class="flex items-center gap-2 text-slate-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Pull-Up & Chin-Up
+            </div>
+            <div class="flex items-center gap-2 text-slate-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Parallel Bar Dips
+            </div>
+            <div class="flex items-center gap-2 text-slate-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Pistol Squat & Bulgarian Split Squat
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 p-5 bg-slate-900/60 rounded-2xl border border-white/5 text-center">
+          <span class="text-3xl mb-2 block">🏃‍♂️</span>
+          <h4 class="font-bold text-white text-sm mb-1">Butuh Rutinitas Kalistenik?</h4>
+          <p class="text-[11px] text-slate-400 mb-4">Tanyakan langsung pada Coach Kiko untuk dibuatkan workout plan kalistenik di rumah.</p>
+          <a href="chat.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-bold hover:from-emerald-400 hover:to-teal-500 transition-all btn-glow-emerald">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Hubungi Coach Kiko
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="glass-panel p-6 sm:p-12 rounded-[2rem] text-center relative overflow-hidden">
+      <div class="absolute -top-20 -left-20 w-40 h-40 rounded-full bg-amber-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-20 -right-20 w-40 h-40 rounded-full bg-emerald-500/20 blur-3xl"></div>
+      
+      <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+        <h2 class="text-xl sm:text-3xl font-extrabold text-white">Ingin Workout Plan Khusus yang Dipersonalisasi?</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Coach Kiko AI siap membaca data profil kalori dan tingkat fisik Anda untuk menciptakan jadwal program latihan yang disesuaikan secara khusus.
+        </p>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 pt-3">
+          <a href="chat.html" class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm sm:text-base hover:from-emerald-400 hover:to-teal-500 transition-all btn-glow-emerald">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            Rancang Program Bersama Coach Kiko
+          </a>
+          <a href="kalkulator.html" class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-2xl glass-panel-light hover:bg-white/10 text-white font-bold text-sm sm:text-base transition-all">
+            <i data-lucide="calculator" class="w-5 h-5 text-amber-400"></i>
+            Hitung Profil Kalori Anda
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="border-t border-white/5 bg-slate-950/60 backdrop-blur-md relative z-10 py-10 sm:py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+        
+        <!-- Info Column -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="index.html" class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg">
+              <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-lg font-bold text-white tracking-tight">KikoFit</span>
+          </a>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            Platform static multi-page berbasis sains untuk membimbing kenaikan berat badan sehat dan latihan beban hipertrofi. Didukung integrasi Groq API (Llama 3.3 70B) di browser.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div class="md:col-span-3 space-y-3.5">
+          <h5 class="text-sm font-bold text-white uppercase tracking-wider">Akses Cepat</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-amber-400 transition-colors">Utama / Beranda</a></li>
+            <li><a href="kalkulator.html" class="hover:text-amber-400 transition-colors">Kalkulator Weight Gain</a></li>
+            <li><a href="chat.html" class="hover:text-emerald-400 transition-colors">Workout AI Coach Kiko</a></li>
+            <li><a href="latihan.html" class="hover:text-amber-400 transition-colors">Panduan Latihan</a></li>
+            <li><a href="jurnal.html" class="hover:text-sky-400 transition-colors">Jurnal Progress</a></li>
+            <li><a href="about.html" class="hover:text-slate-200 transition-colors">Tentang KikoFit</a></li>
+          </ul>
+        </div>
+
+        <!-- Disclaimer Column -->
+        <div class="md:col-span-4 space-y-3.5">
+          <h5 class="text-sm font-bold text-white uppercase tracking-wider">Penafian Kesehatan</h5>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <strong>Penting:</strong> Seluruh rekomendasi diet, perhitungan kalori, dan workout plan di website KikoFit bersifat informatif dan edukatif saja. Program ini bukan pengganti nasihat medis dari dokter maupun ahli gizi klinis resmi.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Copyright Area -->
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 KikoFit Proyek. All rights reserved.</p>
+        <p>Didukung oleh Groq API (Client-side)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Menu Mobile toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            menuIcon.setAttribute('data-lucide', 'x');
+          } else {
+            mobileMenu.classList.add('hidden');
+            menuIcon.setAttribute('data-lucide', 'menu');
+          }
+          lucide.createIcons();
+        });
+      }
+
+      // Tab switcher logic
+      const tabPush = document.getElementById('tab-push');
+      const tabPull = document.getElementById('tab-pull');
+      const tabLegs = document.getElementById('tab-legs');
+
+      const contentPush = document.getElementById('content-push');
+      const contentPull = document.getElementById('content-pull');
+      const contentLegs = document.getElementById('content-legs');
+
+      function deactivateAll() {
+        // Buttons
+        [tabPush, tabPull, tabLegs].forEach(btn => {
+          btn.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white';
+        });
+        // Contents
+        [contentPush, contentPull, contentLegs].forEach(c => {
+          c.classList.add('hidden');
+        });
+      }
+
+      tabPush.addEventListener('click', () => {
+        deactivateAll();
+        tabPush.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-amber-400 bg-amber-500/10 border border-amber-500/20';
+        contentPush.classList.remove('hidden');
+      });
+
+      tabPull.addEventListener('click', () => {
+        deactivateAll();
+        tabPull.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-emerald-400 bg-emerald-500/10 border border-emerald-500/20';
+        contentPull.classList.remove('hidden');
+      });
+
+      tabLegs.addEventListener('click', () => {
+        deactivateAll();
+        tabLegs.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-sky-400 bg-sky-500/10 border border-sky-500/20';
+        contentLegs.classList.remove('hidden');
+      });
+
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    });
+  </script>
+  <script src="page-transition.js"></script>
+</body>
+</html>

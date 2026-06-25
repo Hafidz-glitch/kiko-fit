@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+  <script src="no-zoom.js"></script>
+  <title>KikoFit | Solusi Naik Berat Badan & Bulking Sehat</title>
+  <meta name="description" content="KikoFit membantu Anda menaikkan berat badan secara terukur dengan kalkulator Mifflin-St Jeor, panduan surplus kalori, program latihan kekuatan hipertrofi, dan AI Coach Kiko.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            darkbg: '#020617',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen relative overflow-x-hidden">
+
+  <!-- Background Ambient Glows -->
+  <div class="absolute top-[-10%] left-[-10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-amber-500/10 blur-[80px] sm:blur-[120px] pointer-events-none animate-pulse-slow"></div>
+  <div class="absolute top-[30%] right-[-10%] w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-emerald-500/10 blur-[100px] sm:blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 3s;"></div>
+  <div class="absolute bottom-[-10%] left-[20%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-amber-600/5 blur-[80px] sm:blur-[120px] pointer-events-none"></div>
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-50 w-full glass-panel border-b border-white/5 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-all">
+            <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+          </div>
+          <span class="text-lg sm:text-xl font-bold bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 bg-clip-text text-transparent tracking-tight">KikoFit</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="relative text-sm font-semibold text-amber-400 tracking-wide transition-colors py-2">
+            Utama
+            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-amber-500 rounded-full shadow-lg shadow-amber-500/50"></span>
+          </a>
+          <a href="kalkulator.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Kalkulator
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-emerald-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="chat.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group flex items-center gap-1.5">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Chat KikoFit
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-emerald-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="latihan.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Panduan Latihan
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-amber-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+          <a href="jurnal.html" class="text-sm font-semibold text-slate-300 hover:text-white tracking-wide transition-colors py-2 relative group">
+            Jurnal Progress
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-500 rounded-full transition-all group-hover:w-full"></span>
+          </a>
+        </nav>
+
+        <!-- CTA Header -->
+        <div class="hidden md:block">
+          <a href="kalkulator.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold text-sm hover:from-amber-400 hover:to-orange-500 transition-all duration-300 btn-glow-amber">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            Kalkulator Kalori
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors focus:outline-none">
+            <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-lg">
+      <div class="px-4 pt-2 pb-6 space-y-3">
+        <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-semibold bg-amber-500/10 text-amber-400">Utama</a>
+        <a href="kalkulator.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Kalkulator</a>
+        <a href="chat.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2">
+          Chat KikoFit
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        </a>
+        <a href="latihan.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Panduan Latihan</a>
+        <a href="jurnal.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-300 hover:text-white hover:bg-white/5">Jurnal Progress</a>
+        <a href="kalkulator.html" class="block w-full text-center px-4 py-3 mt-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold shadow-lg shadow-amber-500/20">
+          Mulai Kalkulasi Kalori
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-20 relative z-10">
+    
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16 sm:mb-32">
+      <!-- Text Area -->
+      <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          Puncak Kebugaran & Massa Otot Ideal
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Bangun Otot, Tingkatkan<br class="hidden sm:inline">
+          <span class="bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 bg-clip-text text-transparent">Berat Badan Secara Sehat</span>
+        </h1>
+        <p class="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl leading-relaxed">
+          Meningkatkan berat badan bukanlah sekadar menumpuk lemak jenuh. KikoFit hadir untuk memberikan formulasi surplus kalori bersih dan program latihan kekuatan khusus hipertrofi yang terarah, dipandu langsung oleh <strong>Coach Kiko</strong>, AI asisten nutrisi &amp; olahraga personal Anda.
+        </p>
+        
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+          <a href="kalkulator.html" class="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm sm:text-base hover:from-amber-400 hover:to-orange-500 transition-all duration-300 btn-glow-amber text-center">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+            Hitung Kalori Harian
+          </a>
+          <a href="chat.html" class="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl glass-panel text-slate-200 font-bold text-sm sm:text-base hover:bg-white/10 hover:text-white transition-all duration-300 border-white/10 text-center">
+            <i data-lucide="message-square" class="w-5 h-5 text-emerald-400"></i>
+            Rancang Workout Plan (AI)
+          </a>
+        </div>
+
+        <!-- Quick Stats Banner -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/5 max-w-lg">
+          <div>
+            <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-amber-400 text-glow-amber">Hipertrofi</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Fokus Massa Otot</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-emerald-400 text-glow-emerald">Client AI</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Tanpa Backend Server</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white">Responsif</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 mt-1">HP / Tablet / PC</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Mockup Image Area -->
+      <div class="lg:col-span-5 flex justify-center relative">
+        <div class="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-emerald-500/20 rounded-3xl blur-2xl opacity-60"></div>
+        
+        <!-- Dashboard Mockup Card -->
+        <div class="relative w-full max-w-[360px] sm:max-w-[400px] glass-panel rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/10 animate-float">
+          
+          <!-- Mockup Header -->
+          <div class="flex items-center justify-between pb-4 border-b border-white/5 mb-5 sm:mb-6">
+            <div class="flex items-center gap-2">
+              <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+            </div>
+            <span class="text-[10px] sm:text-xs text-slate-400 font-semibold">KikoFit Live Dashboard</span>
+          </div>
+
+          <!-- Progress Circle Mockup -->
+          <div class="flex flex-col items-center justify-center space-y-3 sm:space-y-4 mb-5 sm:mb-6">
+            <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center">
+              <svg class="absolute w-full h-full transform -rotate-90">
+                <circle cx="72" cy="72" r="62" class="stroke-slate-800" stroke-width="10" fill="transparent" style="transform: translate(8px, 8px);"/>
+                <circle cx="72" cy="72" r="62" class="stroke-amber-500" stroke-width="10" fill="transparent"
+                  stroke-dasharray="390" stroke-dashoffset="100" stroke-linecap="round" style="transform: translate(8px, 8px);"/>
+              </svg>
+              <div class="text-center z-10">
+                <span class="text-2xl sm:text-3xl font-black text-amber-400 text-glow-amber">2,950</span>
+                <span class="block text-[9px] text-slate-400 uppercase tracking-widest font-bold mt-0.5">Asupan Kalori</span>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-200 text-center flex items-center gap-1.5 justify-center">
+              <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
+              Target Bulking: +500 kkal
+            </p>
+          </div>
+
+          <!-- Macros Progress Bars -->
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-[10px] sm:text-xs font-semibold mb-1">
+                <span class="text-slate-300">Protein (Pembentuk Otot)</span>
+                <span class="text-emerald-400">130g</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden border border-white/5">
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] sm:text-xs font-semibold mb-1">
+                <span class="text-slate-300">Karbohidrat (Energi Latihan)</span>
+                <span class="text-amber-400">370g</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden border border-white/5">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full" style="width: 95%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] sm:text-xs font-semibold mb-1">
+                <span class="text-slate-300">Lemak Baik (Hormon Sehat)</span>
+                <span class="text-yellow-500">82g</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden border border-white/5">
+                <div class="bg-gradient-to-r from-yellow-400 to-amber-500 h-full rounded-full" style="width: 78%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Otot Badge -->
+          <div class="absolute -bottom-3 sm:-bottom-4 -left-3 sm:-left-6 glass-panel py-2 px-3 sm:py-3 sm:px-4 rounded-2xl flex items-center gap-2 sm:gap-3 border border-white/10 shadow-lg">
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
+              <i data-lucide="dumbbell" class="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-emerald-400"></i>
+            </div>
+            <div>
+              <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase">Program Otot</p>
+              <p class="text-10px sm:text-xs font-bold text-white">Hypertrophy Plan</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Weight Gain / Education Section (Edu-Cards) -->
+    <section class="mb-16 sm:mb-32">
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-4">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Pilar Penting <span class="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Kenaikan Berat Badan Sehat</span>
+        </h2>
+        <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
+          Jangan terjebak dengan diet asal-asalan yang hanya menaikkan massa lemak perut. KikoFit menggabungkan nutrisi dan latihan beban untuk pertumbuhan tubuh yang atletis dan proporsional.
+        </p>
+      </div>
+
+      <!-- Edu-Cards Grid (1 col on mobile, 3 cols on desktop) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Card 1 -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl hover:border-amber-500/30 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-5 sm:mb-6 group-hover:bg-amber-500/20 transition-colors">
+            <i data-lucide="flame" class="w-6 h-6 sm:w-8 sm:h-8 text-amber-400"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold mb-3 text-white group-hover:text-amber-300 transition-colors">1. Surplus Kalori Bersih</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Menghitung pengeluaran harian (TDEE) dan menambahkan surplus sekitar +300 hingga +500 kkal dari makanan berkualitas untuk merangsang anabolisme tubuh.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl hover:border-emerald-500/30 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-5 sm:mb-6 group-hover:bg-emerald-500/20 transition-colors">
+            <i data-lucide="apple" class="w-6 h-6 sm:w-8 sm:h-8 text-emerald-400"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold mb-3 text-white group-hover:text-emerald-300 transition-colors">2. Nutrisi Bulking Bersih</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Membagi makronutrisi harian secara proporsional. Karbohidrat kompleks sebagai bensin latihan, lemak sehat untuk regulasi hormon, dan protein tinggi untuk perbaikan jaringan otot.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl hover:border-amber-500/30 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-5 sm:mb-6 group-hover:bg-amber-500/20 transition-colors">
+            <i data-lucide="dumbbell" class="w-6 h-6 sm:w-8 sm:h-8 text-amber-400"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold mb-3 text-white group-hover:text-amber-300 transition-colors">3. Stimulasi Hipertrofi</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Meningkatkan beban secara bertahap (*progressive overload*) lewat latihan kekuatan. Hal ini mengirimkan sinyal ke tubuh agar kalori surplus diprioritaskan menjadi massa otot.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Foods Recommendation Grid -->
+    <section class="mb-16 sm:mb-32">
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-4">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Superfood Padat Kalori Rekomendasi Coach Kiko
+        </h2>
+        <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
+          Jangan asal makan junk food untuk menaikkan kalori. Sumber makanan bersih di bawah ini kaya nutrisi mikro dan makro untuk mendukung latihan Anda:
+        </p>
+      </div>
+
+      <!-- Foods Grid (1 col on mobile, 2 cols on tablet, 4 cols on desktop) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Food Card 1 -->
+        <div class="glass-panel-light p-5 rounded-2xl hover:bg-white/5 transition-all">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-lg">🥑</div>
+            <div>
+              <h4 class="font-bold text-white text-sm sm:text-base">Alpukat</h4>
+              <p class="text-[9px] sm:text-[10px] text-slate-400">Lemak Baik & Antioksidan</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+            Menyediakan lemak tak jenuh tunggal yang sehat untuk melumasi sendi saat mengangkat beban berat dan menstabilkan produksi hormon anabolik.
+          </p>
+          <div class="text-xs font-bold text-amber-400 flex items-center gap-1">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i> ~320 kkal / buah sedang
+          </div>
+        </div>
+
+        <!-- Food Card 2 -->
+        <div class="glass-panel-light p-5 rounded-2xl hover:bg-white/5 transition-all">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-lg">🥜</div>
+            <div>
+              <h4 class="font-bold text-white text-sm sm:text-base">Selai Kacang Tanah</h4>
+              <p class="text-[9px] sm:text-[10px] text-slate-400">Tinggi Kalori & Protein</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+            Camilan super padat kalori yang sangat mudah dikonsumsi. Dua sendok makan saja sudah setara dengan asupan energi yang cukup besar.
+          </p>
+          <div class="text-xs font-bold text-amber-400 flex items-center gap-1">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i> ~190 kkal / 2 sdm
+          </div>
+        </div>
+
+        <!-- Food Card 3 -->
+        <div class="glass-panel-light p-5 rounded-2xl hover:bg-white/5 transition-all">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-lg">🥩</div>
+            <div>
+              <h4 class="font-bold text-white text-sm sm:text-base">Daging Merah & Ayam</h4>
+              <p class="text-[9px] sm:text-[10px] text-slate-400">Asam Amino Lengkap</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+            Sumber protein hewani berkualitas tinggi dan zat besi yang krusial untuk regenerasi dan merangsang pertumbuhan serat otot pasca workout.
+          </p>
+          <div class="text-xs font-bold text-amber-400 flex items-center gap-1">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i> ~250 kkal / 100g daging
+          </div>
+        </div>
+
+        <!-- Food Card 4 -->
+        <div class="glass-panel-light p-5 rounded-2xl hover:bg-white/5 transition-all">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-lg">🥛</div>
+            <div>
+              <h4 class="font-bold text-white text-sm sm:text-base">Susu Murni (Whole Milk)</h4>
+              <p class="text-[9px] sm:text-[10px] text-slate-400">Energi Cair Praktis</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+            Sangat efisien dikonsumsi bagi mereka yang memiliki kapasitas makan padat yang kecil. Membantu memenuhi target kalori surplus dengan mudah.
+          </p>
+          <div class="text-xs font-bold text-amber-400 flex items-center gap-1">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i> ~150 kkal / gelas
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW TO START: 3-Step Guide ===== -->
+    <section class="mb-16 sm:mb-32">
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-4">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Mulai Perjalananmu dalam <span class="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">3 Langkah Mudah</span>
+        </h2>
+        <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
+          KikoFit dirancang agar siapapun bisa langsung action tanpa bingung. Ikuti alur ini untuk hasil optimal.
+        </p>
+      </div>
+      <div class="relative">
+        <!-- Connector line (desktop only) -->
+        <div class="hidden md:block absolute top-1/2 left-[16.5%] right-[16.5%] h-px bg-gradient-to-r from-amber-500/30 via-emerald-500/30 to-teal-500/30 -translate-y-1/2 z-0"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+          <!-- Step 1 -->
+          <div class="glass-panel p-6 sm:p-8 rounded-3xl text-center group hover:border-amber-500/30 transition-all hover:-translate-y-1">
+            <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-5 shadow-lg shadow-amber-500/20 text-2xl font-black text-white group-hover:scale-110 transition-transform">1</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2">Hitung Kalorimu</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">Isi data fisikmu di <strong class="text-amber-400">Kalkulator</strong>. Sistem akan menghitung BMR, TDEE, target kalori surplus, dan pembagian makronutrisi harianmu secara otomatis.</p>
+            <a href="kalkulator.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors">
+              Ke Kalkulator <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <!-- Step 2 -->
+          <div class="glass-panel p-6 sm:p-8 rounded-3xl text-center group hover:border-emerald-500/30 transition-all hover:-translate-y-1">
+            <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center mb-5 shadow-lg shadow-emerald-500/20 text-2xl font-black text-white group-hover:scale-110 transition-transform">2</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2">Tanya Coach Kiko</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">Profilmu tersimpan otomatis. <strong class="text-emerald-400">Coach Kiko AI</strong> akan membaca datamu dan merancang workout plan hipertrofi + meal plan bulking yang dipersonalisasi.</p>
+            <a href="chat.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
+              Chat Kiko <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <!-- Step 3 -->
+          <div class="glass-panel p-6 sm:p-8 rounded-3xl text-center group hover:border-sky-500/30 transition-all hover:-translate-y-1">
+            <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center mb-5 shadow-lg shadow-sky-500/20 text-2xl font-black text-white group-hover:scale-110 transition-transform">3</div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2">Catat & Pantau Progress</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">Gunakan <strong class="text-sky-400">Progress Tracker</strong> di bawah untuk mencatat berat badanmu tiap minggu. Konsistensi adalah kunci utama kenaikan berat badan yang berkelanjutan.</p>
+            <button onclick="document.getElementById('progress-tracker').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors">
+              Lihat Tracker <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRESS TRACKER ===== -->
+    <section id="progress-tracker" class="mb-16 sm:mb-32">
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-4">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Progress Tracker <span class="bg-gradient-to-r from-sky-400 to-teal-400 bg-clip-text text-transparent">Mingguan</span>
+        </h2>
+        <p class="text-xs sm:text-base text-slate-300 leading-relaxed">Catat berat badan kamu setiap minggu. Data disimpan di browser dan tidak dikirim ke server manapun.</p>
+      </div>
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-sky-500/10">
+        <!-- Input Row -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+          <div class="flex-grow relative">
+            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Berat Saat Ini (kg)</label>
+            <div class="relative">
+              <i data-lucide="scale" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"></i>
+              <input id="tracker-weight-input" type="number" min="20" max="200" step="0.1" placeholder="e.g. 58.5" class="w-full glass-input rounded-xl pl-9 pr-4 py-3 text-sm text-slate-100 placeholder-slate-500">
+            </div>
+          </div>
+          <div class="sm:w-40">
+            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Tanggal</label>
+            <input id="tracker-date-input" type="date" class="w-full glass-input rounded-xl px-4 py-3 text-sm text-slate-100">
+          </div>
+          <div class="flex items-end">
+            <button id="tracker-add-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold text-sm hover:from-sky-400 hover:to-teal-500 transition-all">
+              <i data-lucide="plus" class="w-4 h-4"></i> Catat
+            </button>
+          </div>
+        </div>
+        <!-- Log List -->
+        <div id="tracker-empty" class="text-center py-8 text-slate-500 text-sm">Belum ada catatan. Mulai catat berat badanmu hari ini! 💪</div>
+        <div id="tracker-list" class="space-y-2 hidden"></div>
+        <!-- Summary Bar -->
+        <div id="tracker-summary" class="hidden mt-6 pt-6 border-t border-white/5 grid grid-cols-3 gap-4 text-center">
+          <div><p class="text-[9px] text-slate-500 uppercase font-bold">Berat Awal</p><p id="tracker-start" class="text-base font-extrabold text-sky-400">-</p></div>
+          <div><p class="text-[9px] text-slate-500 uppercase font-bold">Perubahan</p><p id="tracker-change" class="text-base font-extrabold text-emerald-400">-</p></div>
+          <div><p class="text-[9px] text-slate-500 uppercase font-bold">Berat Terkini</p><p id="tracker-latest" class="text-base font-extrabold text-white">-</p></div>
+        </div>
+        <!-- Progress Chart -->
+        <div id="tracker-chart-wrap" class="hidden mt-6 pt-6 border-t border-white/5">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+            <i data-lucide="line-chart" class="w-4 h-4 text-sky-400"></i>
+            Grafik Tren Berat Badan
+          </h4>
+          <div class="chart-container">
+            <canvas id="weight-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ACCORDION ===== -->
+    <section class="mb-16 sm:mb-32">
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-4">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Pertanyaan yang <span class="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Sering Ditanyakan</span>
+        </h2>
+      </div>
+      <div id="faq-list" class="max-w-3xl mx-auto space-y-3">
+
+        <!-- FAQ Item -->
+        <div class="faq-item glass-panel rounded-2xl border border-white/5 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between p-5 text-left gap-4">
+            <span class="text-sm sm:text-base font-semibold text-white">Berapa lama waktu yang dibutuhkan untuk naik 5 kg?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Dengan surplus kalori <strong class="text-amber-400">+300–500 kkal/hari</strong> dan latihan beban konsisten, kamu bisa mengharapkan kenaikan sekitar <strong>0.25–0.5 kg per minggu</strong>. Itu berarti untuk naik 5 kg, dibutuhkan sekitar <strong class="text-emerald-400">10–20 minggu (2.5–5 bulan)</strong>. Ingat, proses yang lambat menghasilkan massa otot, bukan cuma lemak.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl border border-white/5 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between p-5 text-left gap-4">
+            <span class="text-sm sm:text-base font-semibold text-white">Apakah saya harus makan banyak lemak untuk gemuk?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Tidak harus. KikoFit menganut prinsip <strong class="text-amber-400">clean bulking</strong> — naik berat dengan mayoritas kalori dari karbohidrat kompleks (nasi, oat, ubi) dan protein (telur, ayam, tahu). Lemak sehat (alpukat, minyak zaitun, kacang) dialokasikan <strong>25% dari total kalori</strong> untuk mendukung produksi hormon anabolik seperti testosteron.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl border border-white/5 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between p-5 text-left gap-4">
+            <span class="text-sm sm:text-base font-semibold text-white">Saya sulit makan banyak. Bagaimana solusinya?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Kuncinya adalah meningkatkan <strong class="text-amber-400">densitas kalori</strong>, bukan volume makan. Ganti sebagian makanan padat dengan <strong>liquid calories</strong>: smoothie susu + pisang + selai kacang, atau susu full cream. Makan lebih sering (5–6x sehari dalam porsi kecil) juga lebih efektif daripada memaksakan 3 porsi besar yang malah bikin mual.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl border border-white/5 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between p-5 text-left gap-4">
+            <span class="text-sm sm:text-base font-semibold text-white">Olahraga apa yang paling cocok untuk menaikkan berat badan?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed"><strong class="text-emerald-400">Latihan beban (weight training) dan calisthenics</strong> adalah pilihan terbaik. Fokus pada gerakan compound multi-sendi seperti Squat, Deadlift, Bench Press, dan Pull-up yang merekrut banyak serat otot sekaligus. Hindari kardio berlebihan (lari > 60 menit/sesi) karena akan membakar kalori surplus yang kamu butuhkan untuk tumbuh.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl border border-white/5 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between p-5 text-left gap-4">
+            <span class="text-sm sm:text-base font-semibold text-white">Apakah suplemen seperti whey protein wajib?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Tidak wajib, tapi <strong class="text-amber-400">sangat membantu</strong> jika kamu kesulitan mencapai target protein harian dari makanan biasa. Whey protein adalah suplemen paling cost-effective untuk menambah 20–30g protein dengan cepat. Namun, fondasi utama tetap pada <strong>makanan nyata</strong>: telur, dada ayam, ikan, tempe, dan tahu. Suplemen hanya sebagai pelengkap.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl border border-white/5 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between p-5 text-left gap-4">
+            <span class="text-sm sm:text-base font-semibold text-white">Apakah Coach Kiko AI bisa membuat jadwal makan dan latihan personal?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Ya! Coach Kiko ditenagai oleh <strong class="text-emerald-400">Groq API (model Llama 3.3 70B)</strong> dan secara otomatis membaca profil kalorimu dari hasil kalkulator. Kamu bisa minta Kiko membuat program latihan beban 3–5 hari seminggu, contoh meal plan harian beserta resep, atau tips personal lainnya. Cukup ketik permintaanmu di <a href="chat.html" class="text-emerald-400 underline hover:text-emerald-300">halaman Chat</a>.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom Call to Action Banner -->
+    <section class="glass-panel p-6 sm:p-12 rounded-[2rem] text-center relative overflow-hidden mb-8 sm:mb-12">
+      <div class="absolute -top-20 -left-20 w-40 h-40 rounded-full bg-amber-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-20 -right-20 w-40 h-40 rounded-full bg-emerald-500/20 blur-3xl"></div>
+      
+      <div class="relative z-10 max-w-2xl mx-auto space-y-5 sm:space-y-6">
+        <h2 class="text-xl sm:text-3xl font-extrabold text-white">Siap Mulai Merancang Program Otot Anda?</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Gunakan kalkulator Mifflin-St Jeor untuk memperoleh target surplus kalori Anda, simpan profilnya, kemudian konsultasikan langsung program latihan Anda dengan Coach Kiko.
+        </p>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 pt-3">
+          <a href="kalkulator.html" class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm sm:text-base hover:from-amber-400 hover:to-orange-500 transition-all btn-glow-amber">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+            Hitung Kalori Sekarang
+          </a>
+          <a href="chat.html" class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-2xl glass-panel-light hover:bg-white/10 text-white font-bold text-sm sm:text-base transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+            Buat Latihan dengan Coach Kiko
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FAQ & Progress Tracker Script -->
+  <script>
+    // Toast Notification System
+    function showToast(message, type = 'info', duration = 3500) {
+      let container = document.getElementById('toast-container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'toast-container';
+        document.body.appendChild(container);
+      }
+      const icons = {
+        success: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+        error: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        warning: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        info: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+      };
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.style.position = 'relative';
+      toast.innerHTML = `
+        ${icons[type] || icons.info}
+        <span>${message}</span>
+        <button class="toast-close" onclick="this.parentElement.classList.add('toast-exiting'); setTimeout(() => this.parentElement.remove(), 350)">&times;</button>
+        <div class="toast-progress" style="animation-duration: ${duration}ms"></div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) {
+          toast.classList.add('toast-exiting');
+          setTimeout(() => toast.remove(), 350);
+        }
+      }, duration);
+    }
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const chevron = item.querySelector('.faq-chevron');
+        const isOpen = !content.classList.contains('hidden');
+        // Close all
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-chevron').forEach(c => c.classList.remove('rotate-180'));
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          chevron.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // Progress Tracker
+    const TRACKER_KEY = 'kikofit_weight_tracker';
+    const trackerAddBtn = document.getElementById('tracker-add-btn');
+    const trackerWeightInput = document.getElementById('tracker-weight-input');
+    const trackerDateInput = document.getElementById('tracker-date-input');
+    const trackerList = document.getElementById('tracker-list');
+    const trackerEmpty = document.getElementById('tracker-empty');
+    const trackerSummary = document.getElementById('tracker-summary');
+
+    // Set today as default date
+    trackerDateInput.value = new Date().toISOString().split('T')[0];
+
+    function loadTracker() {
+      const logs = JSON.parse(localStorage.getItem(TRACKER_KEY) || '[]');
+      renderTracker(logs);
+    }
+
+    function drawWeightChart(logs) {
+      const chartWrap = document.getElementById('tracker-chart-wrap');
+      const canvas = document.getElementById('weight-chart');
+      if (!canvas || logs.length < 2) { if(chartWrap) chartWrap.classList.add('hidden'); return; }
+      chartWrap.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const weights = logs.map(l => parseFloat(l.weight));
+      const minW = Math.min(...weights) - 1;
+      const maxW = Math.max(...weights) + 1;
+      const rangeW = maxW - minW || 1;
+      const padX = 45, padY = 25, padR = 20, padB = 30;
+      const chartW = W - padX - padR;
+      const chartH = H - padY - padB;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.lineWidth = 1;
+      const gridLines = 4;
+      for (let i = 0; i <= gridLines; i++) {
+        const y = padY + (chartH / gridLines) * i;
+        ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        const val = maxW - (rangeW / gridLines) * i;
+        ctx.fillStyle = 'rgba(148,163,184,0.6)';
+        ctx.font = '10px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(val.toFixed(1), padX - 8, y + 3);
+      }
+
+      // Points
+      const points = weights.map((w, i) => ({
+        x: padX + (i / (weights.length - 1)) * chartW,
+        y: padY + ((maxW - w) / rangeW) * chartH
+      }));
+
+      // Area fill
+      const gradient = ctx.createLinearGradient(0, padY, 0, H - padB);
+      gradient.addColorStop(0, 'rgba(56,189,248,0.2)');
+      gradient.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, H - padB);
+      points.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(points[points.length-1].x, H - padB);
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // Line
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Dots
+      points.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Date labels (show first, last, and middle)
+      ctx.fillStyle = 'rgba(148,163,184,0.6)';
+      ctx.font = '9px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'center';
+      const labelIndices = [0];
+      if (logs.length > 2) labelIndices.push(Math.floor(logs.length / 2));
+      labelIndices.push(logs.length - 1);
+      labelIndices.forEach(i => {
+        ctx.fillText(logs[i].date.slice(5), points[i].x, H - padB + 15);
+      });
+    }
+
+    function renderTracker(logs) {
+      if (logs.length === 0) {
+        trackerEmpty.classList.remove('hidden');
+        trackerList.classList.add('hidden');
+        trackerSummary.classList.add('hidden');
+        const chartWrap = document.getElementById('tracker-chart-wrap');
+        if (chartWrap) chartWrap.classList.add('hidden');
+        return;
+      }
+      trackerEmpty.classList.add('hidden');
+      trackerList.classList.remove('hidden');
+      trackerSummary.classList.remove('hidden');
+
+      trackerList.innerHTML = '';
+      [...logs].reverse().forEach((log, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between px-4 py-3 rounded-xl bg-white/3 border border-white/5 text-xs sm:text-sm animate-fade-in-up';
+        const realIdx = logs.length - 1 - idx;
+        row.innerHTML = `
+          <span class="text-slate-400 font-semibold w-28">${log.date}</span>
+          <span class="font-extrabold text-white">${parseFloat(log.weight).toFixed(1)} kg</span>
+          ${ realIdx > 0 ? `<span class="text-[10px] font-bold ${ (log.weight - logs[realIdx-1].weight) >= 0 ? 'text-emerald-400' : 'text-red-400'}">${ (log.weight - logs[realIdx-1].weight) >= 0 ? '+' : ''}${(log.weight - logs[realIdx-1].weight).toFixed(1)} kg</span>` : '<span class="text-[10px] text-slate-500">Titik Awal</span>' }
+          <button data-idx="${realIdx}" class="delete-log p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          </button>
+        `;
+        trackerList.appendChild(row);
+      });
+
+      // Summary
+      document.getElementById('tracker-start').textContent = `${parseFloat(logs[0].weight).toFixed(1)} kg`;
+      document.getElementById('tracker-latest').textContent = `${parseFloat(logs[logs.length-1].weight).toFixed(1)} kg`;
+      const change = logs[logs.length-1].weight - logs[0].weight;
+      const changeEl = document.getElementById('tracker-change');
+      changeEl.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(1)} kg`;
+      changeEl.className = `text-base font-extrabold ${change >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+
+      // Draw chart
+      drawWeightChart(logs);
+
+      // Delete button handlers
+      trackerList.querySelectorAll('.delete-log').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const logs2 = JSON.parse(localStorage.getItem(TRACKER_KEY) || '[]');
+          logs2.splice(parseInt(btn.dataset.idx), 1);
+          localStorage.setItem(TRACKER_KEY, JSON.stringify(logs2));
+          renderTracker(logs2);
+          showToast('Catatan berat badan dihapus.', 'info');
+        });
+      });
+    }
+
+    trackerAddBtn.addEventListener('click', () => {
+      const w = parseFloat(trackerWeightInput.value);
+      const d = trackerDateInput.value;
+      if (!w || w < 20 || w > 300) { showToast('Masukkan berat yang valid (20–300 kg).', 'warning'); return; }
+      if (!d) { showToast('Pilih tanggal terlebih dahulu.', 'warning'); return; }
+      const logs = JSON.parse(localStorage.getItem(TRACKER_KEY) || '[]');
+      logs.push({ date: d, weight: w });
+      logs.sort((a,b) => a.date.localeCompare(b.date));
+      localStorage.setItem(TRACKER_KEY, JSON.stringify(logs));
+      renderTracker(logs);
+      trackerWeightInput.value = '';
+      showToast('Berat badan berhasil dicatat! 💪', 'success');
+    });
+
+    window.addEventListener('resize', () => {
+      const logs = JSON.parse(localStorage.getItem(TRACKER_KEY) || '[]');
+      if (logs.length >= 2) drawWeightChart(logs);
+    });
+
+    loadTracker();
+  </script>
+
+  <!-- Footer Section -->
+  <footer class="border-t border-white/5 bg-slate-950/60 backdrop-blur-md relative z-10 py-10 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+        
+        <!-- Info Column -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="index.html" class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg">
+              <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-lg font-bold text-white tracking-tight">KikoFit</span>
+          </a>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            Platform static multi-page berbasis sains untuk membimbing kenaikan berat badan sehat dan latihan beban hipertrofi. Didukung integrasi Groq API (Llama 3.3 70B) di browser.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div class="md:col-span-3 space-y-3.5">
+          <h5 class="text-sm font-bold text-white uppercase tracking-wider">Akses Cepat</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-amber-400 transition-colors">Utama / Beranda</a></li>
+            <li><a href="kalkulator.html" class="hover:text-amber-400 transition-colors">Kalkulator Weight Gain</a></li>
+            <li><a href="chat.html" class="hover:text-emerald-400 transition-colors">Workout AI Coach Kiko</a></li>
+            <li><a href="latihan.html" class="hover:text-amber-400 transition-colors">Panduan Latihan</a></li>
+            <li><a href="jurnal.html" class="hover:text-sky-400 transition-colors">Jurnal Progress</a></li>
+            <li><a href="about.html" class="hover:text-slate-200 transition-colors">Tentang KikoFit</a></li>
+          </ul>
+        </div>
+
+        <!-- Disclaimer Column -->
+        <div class="md:col-span-4 space-y-3.5">
+          <h5 class="text-sm font-bold text-white uppercase tracking-wider">Penafian Kesehatan</h5>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <strong>Penting:</strong> Seluruh rekomendasi diet, perhitungan kalori, dan workout plan di website KikoFit bersifat informatif dan edukatif saja. Program ini bukan pengganti nasihat medis dari dokter maupun ahli gizi klinis resmi.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Copyright Area -->
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 KikoFit Proyek. All rights reserved.</p>
+        <p>Didukung oleh Groq API (Client-side)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Opening Splash & Page Transition -->
+  <script src="opening-animation.js"></script>
+  <script src="page-transition.js"></script>
+
+  <!-- Menu Mobile Toggle Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          menuIcon.setAttribute('data-lucide', 'x');
+        } else {
+          mobileMenu.classList.add('hidden');
+          menuIcon.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+      });
+
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

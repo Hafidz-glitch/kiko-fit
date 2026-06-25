@@ -1,0 +1,543 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color-scheme: dark;
+}
+
+/* ============================================ */
+/* Disable Zoom (All Devices)                    */
+/* Mencegah pinch-zoom & double-tap zoom di HP/  */
+/* tablet, melengkapi meta viewport + no-zoom.js */
+/* ============================================ */
+html, body {
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-input {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-input:focus {
+  border-color: rgba(245, 158, 11, 0.5); /* Amber focus */
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+  outline: none;
+}
+
+/* Glowing text and buttons */
+.text-glow-amber {
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+.text-glow-emerald {
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+}
+
+.btn-glow-amber {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-glow-amber:hover {
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-glow-emerald:hover {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Floating Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(1.15); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 12s ease-in-out infinite;
+}
+
+/* ============================================ */
+/* Toast Notification System                     */
+/* ============================================ */
+.toast-container {
+  position: fixed;
+  top: 5rem;
+  right: 1.25rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  min-width: 280px;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  animation: toast-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform: translateX(120%);
+}
+
+.toast.toast-exiting {
+  animation: toast-slide-out 0.35s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.toast-success {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+.toast-success .toast-icon {
+  color: #34d399;
+}
+
+.toast-error {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+.toast-error .toast-icon {
+  color: #f87171;
+}
+
+.toast-warning {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+.toast-warning .toast-icon {
+  color: #fbbf24;
+}
+
+.toast-info {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+.toast-info .toast-icon {
+  color: #38bdf8;
+}
+
+.toast-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.toast-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s;
+}
+.toast-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 0 0 1rem 1rem;
+  animation: toast-progress-shrink linear forwards;
+}
+
+.toast-success .toast-progress { background: #34d399; }
+.toast-error .toast-progress { background: #f87171; }
+.toast-warning .toast-progress { background: #fbbf24; }
+.toast-info .toast-progress { background: #38bdf8; }
+
+@keyframes toast-slide-in {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toast-slide-out {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(120%); opacity: 0; }
+}
+
+@keyframes toast-progress-shrink {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+/* ============================================ */
+/* Progress Chart Styles                         */
+/* ============================================ */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ============================================ */
+/* Fade-in on scroll animation                   */
+/* ============================================ */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+/* Staggered delays for card animations */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }/* ============================================================
+   KikoFit — Additions to style.css
+   Tambahkan seluruh blok ini ke bagian AKHIR file style.css
+   ============================================================ */
+
+/* ============================================ */
+/* Page Transition Overlay                       */
+/* ============================================ */
+#page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(2, 6, 23, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+#page-transition-overlay.pt-visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.pt-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pt-logo-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+  animation: pt-logo-pulse 1.2s ease-in-out infinite;
+}
+
+.pt-logo-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: white;
+}
+
+.pt-logo-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fbbf24, #f97316, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.pt-bar-track {
+  width: min(320px, 80vw);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.pt-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #10b981);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pt-label {
+  font-size: 0.75rem;
+  color: rgba(148, 163, 184, 0.7);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+@keyframes pt-logo-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.4); }
+  50%       { box-shadow: 0 0 35px rgba(245, 158, 11, 0.7); }
+}
+
+
+/* ============================================ */
+/* Opening Splash Animation                      */
+/* ============================================ */
+#opening-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Background glows */
+.os-bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  animation: os-glow-pulse 3s ease-in-out infinite;
+}
+
+.os-glow-amber {
+  width: 400px;
+  height: 400px;
+  background: rgba(245, 158, 11, 0.15);
+  top: -10%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.os-glow-emerald {
+  width: 350px;
+  height: 350px;
+  background: rgba(16, 185, 129, 0.12);
+  bottom: -10%;
+  right: -10%;
+  animation-delay: 1.5s;
+}
+
+@keyframes os-glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.15); }
+}
+
+/* Content wrapper */
+.os-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  animation: os-content-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes os-content-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Logo ring + icon */
+.os-logo-wrap {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.os-logo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  animation: os-ring-spin 2s linear infinite;
+  border-top-color: #f59e0b;
+  border-right-color: #10b981;
+}
+
+@keyframes os-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+.os-logo-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 60%, #10b981 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.45), 0 0 80px rgba(16, 185, 129, 0.2);
+  animation: os-icon-bounce 1.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.os-logo-icon svg {
+  width: 34px;
+  height: 34px;
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+@keyframes os-icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  45%       { transform: translateY(-6px); }
+  65%       { transform: translateY(2px); }
+}
+
+/* Brand text */
+.os-brand {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.os-brand-kiko {
+  background: linear-gradient(90deg, #fbbf24, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.os-brand-fit {
+  background: linear-gradient(90deg, #34d399, #10b981);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Tagline */
+.os-tagline {
+  font-size: 0.8rem;
+  color: rgba(148, 163, 184, 0.75);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Loading dots */
+.os-dots {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.os-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  animation: os-dot-blink 1.2s ease-in-out infinite;
+}
+
+.os-dot-1 { animation-delay: 0s;    background: #f59e0b; }
+.os-dot-2 { animation-delay: 0.2s;  background: #f97316; }
+.os-dot-3 { animation-delay: 0.4s;  background: #10b981; }
+
+@keyframes os-dot-blink {
+  0%, 80%, 100% { transform: scale(1);   opacity: 0.4; }
+  40%            { transform: scale(1.6); opacity: 1;   }
+}
+
+/* Exit animation */
+#opening-splash.os-exit {
+  animation: os-splash-exit 0.65s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+@keyframes os-splash-exit {
+  0%   { opacity: 1; transform: scale(1);    }
+  60%  { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.1);  }
+}
